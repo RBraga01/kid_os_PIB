@@ -5,7 +5,7 @@
 [![CI](https://github.com/RBraga01/kid_os_PIB/actions/workflows/ci.yml/badge.svg)](https://github.com/RBraga01/kid_os_PIB/actions/workflows/ci.yml)
 [![Interface: pt-PT](https://img.shields.io/badge/interface-pt--PT-525fb8)](#what-you-can-try)
 
-![Kid OS PIB character on the kiosk touchscreen](docs/media/kiosk.png)
+![The physical Kid OS PIB prototype with its character awake on the touchscreen](docs/media/pib-awake.jpg)
 
 Kid OS PIB is an experimental character for short, supervised play with young children. It reacts to touch, offers small games in European Portuguese and suggests things to do away from the screen.
 
@@ -17,7 +17,7 @@ Kid OS PIB is an experimental character for short, supervised play with young ch
 | Play colours, animals, bubbles, memory or counting | Change the PIN and adjust audio playback |
 | Get a suggestion for offline play after a game | Edit phrases and optionally render them with Piper |
 
-The app works without an account, telemetry or an internet connection after setup. Audio is optional.
+The app works without an account, telemetry or an internet connection after setup. Audio is optional. The interface is in European Portuguese today. English is the next planned language option. [Roadmap](ROADMAP.md).
 
 ## Quick start
 
@@ -50,9 +50,11 @@ Open **http://127.0.0.1:3100** on the same device. Access the parent panel by ta
 | [frontend/](frontend/) | Next.js kiosk, React activities, XState character and local audio playback |
 | [backend/](backend/) | FastAPI service, local SQLite and PIN-protected parent operations |
 | [scripts/](scripts/) | Generate optional voice clips from a local Piper model |
-| [docs/](docs/) | Installation and kiosk setup |
+| [docs/](docs/) | Installation, kiosk setup and project history |
 
 This is a development preview of a single device kiosk. The browser flow and automated tests form the current validation baseline. Check audio, touch and kiosk startup on your Raspberry Pi hardware and OS combination.
+
+[Project history and prototype photos](docs/history.md) · [Roadmap](ROADMAP.md) · [Kiosk screenshot](docs/media/kiosk.png)
 
 [Setup](docs/setup.md) · [Privacy and deletion](PRIVACY.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 

@@ -2,7 +2,7 @@
 
 Open an issue for a reproducible bug or a proposal. Include your platform and app revision. Use synthetic fixtures and redact device details before sharing logs or screenshots.
 
-- Keep child-facing content in pt-PT and the core experience local.
+- Preserve the pt-PT default and keep the core experience local. Follow the [language roadmap](ROADMAP.md) when adding English content.
 - Preserve brief, touch-first interactions that lead to offline play.
 - Keep household data, device diagnostics, generated audio, model files and credentials outside Git.
 
