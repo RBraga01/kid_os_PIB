@@ -10,7 +10,7 @@
 | Kiosk logging | Automated tests cover identifier, duration, body-size, rate and storage limits. The desktop smoke test cleared a synthetic usage record through the parent panel and verified that the screen-time total returned to zero. |
 | Dependencies | Both the full and production npm audits reported zero vulnerabilities after GitHub withdrew the `picomatch` advisory on 18 November 2026. See the dependency review below. |
 | Licence and attribution | The maintainer selected [GPL-3.0-only](../LICENSE) for the project-owned source code. The original MIT notice from `e7417c49`, third-party licences and the separate photograph rights are recorded in the [copyright and licence notices](../THIRD_PARTY_NOTICES.md). |
-| CI and device | The hardening merge `f9cd883` passed Backend and Frontend CI. Keep both checks required on the release candidate. Physical touchscreen and Piper verification on Raspberry Pi OS is pending. |
+| CI and device | The hardening merge `f9cd883` passed Backend and Frontend CI. Keep both checks required on the release candidate. The SD test bundle is ready. Native Raspberry Pi execution, physical touch and audible playback are pending. |
 | GitHub | `main` requires a pull request and both CI checks. Force pushes and deletion are blocked. Dependabot alerts and security updates are enabled. Enable and verify private vulnerability reporting when GitHub makes it available for the repository. |
 | Final review | The maintainer reviews the final history, media, licensing and device evidence before authorizing any visibility change. |
 
@@ -21,6 +21,14 @@ GitHub withdrew [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39
 At the time of review, repository Dependabot alert #1 still showed as open. Its advisory has been withdrawn and both npm audits pass without a dependency change or a risk exception. Keep alerts enabled and check the alert again at release review.
 
 ## Raspberry Pi validation
+
+### Preparation on 18 November 2026
+
+- Prepared the test bundle from revision `545e516` on the existing Raspberry Pi OS card. The boot partition passed a read-only filesystem check, and the bundle files matched their SHA-256 checksums after copying. The existing boot configuration was preserved. Booting the Pi and running the test remain pending.
+- In an isolated Windows test of the same revision, Piper with the `pt_PT-tugão-medium` voice generated a 22,050 Hz WAV with a nonzero signal through the app's custom phrase API. The parent session could fetch it with `Cache-Control: no-store`. The endpoint returned HTTP 401 without a parent session.
+- The Windows result verifies synthesis and access control. Raspberry Pi OS, Chromium, the physical touchscreen and both audible playback paths still need device verification.
+
+### On-device checks
 
 Use a clean clone, a fresh database and synthetic content on Raspberry Pi OS. Record the commit, OS and Chromium versions with the result.
 
