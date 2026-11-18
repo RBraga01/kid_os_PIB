@@ -20,7 +20,7 @@
     "react": "^19",
     "react-dom": "^19",
     "xstate": "^5.31.1",
-    "zustand": "^5.0.13"
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.9.1",
