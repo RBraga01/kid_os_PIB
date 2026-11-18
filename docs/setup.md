@@ -25,7 +25,7 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8100 --no-access-log
 ```
 
-Start with a fresh database. Choose four digits for the PIN. To recover it, run `set-pin` on the device and restart the backend to invalidate any active session.
+Start with a fresh database. Choose four digits for the PIN. To recover it, run `set-pin` on the device. Active session tokens become invalid as soon as the new PIN is saved. Close and reopen any parent panel already on screen.
 
 ## Frontend
 
@@ -44,13 +44,13 @@ Tap the forehead to open the activities. Tap the character's left eye three time
 
 ## Optional local voice
 
-Install Piper and FFmpeg on the device and obtain a pt-PT Piper model and its matching configuration from the publisher. Read the model's licence. Generate the generic clips from the repository root before building:
+Install Piper and FFmpeg on the device and obtain a pt-PT Piper model and its matching configuration from the publisher. Read the model's licence. If you are upgrading an existing installation, follow the [audio upgrade guide](audio-upgrade.md) first. Generate the generic clips from the repository root before building:
 
 ```bash
 bash scripts/gen_audio.sh /path/to/voice.onnx
 bash scripts/gen_animals_audio.sh /path/to/voice.onnx
 ```
 
-For custom phrase synthesis, set `KIDOS_PIPER_MODEL` to the model's path in the backend process environment and add `piper` to its `PATH`. If a new clip is unavailable from the production server, restart the frontend to refresh its static assets. The activities work with or without audio.
+The commands write generic clips to `frontend/public/generic-audio/`. For custom phrase synthesis, set `KIDOS_PIPER_MODEL` to the model's path in the backend process environment and add `piper` to its `PATH`. Preview new clips in the parent panel. The kiosk activities work with or without audio.
 
 See [privacy and reset steps](../PRIVACY.md). Keep both processes on loopback under an unprivileged device account.

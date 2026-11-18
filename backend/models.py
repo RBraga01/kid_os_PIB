@@ -1,5 +1,5 @@
-from typing import Annotated, Optional
-from pydantic import BaseModel, Field
+from typing import Annotated, Literal, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
 
 class HealthOut(BaseModel):
@@ -7,11 +7,15 @@ class HealthOut(BaseModel):
     version: str
 
 
-class ActivityIn(BaseModel):
-    activity: str
-    duration_seconds: int
-    completed: bool = False
-    abandoned: bool = False
+class LogInput(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+
+class ActivityIn(LogInput):
+    activity: Literal['colours', 'animals', 'bubble-pop', 'memory-cards', 'counting']
+    duration_seconds: int = Field(ge=0, le=3600, strict=True)
+    completed: StrictBool = False
+    abandoned: StrictBool = False
 
 
 class ActivityOut(BaseModel):
@@ -29,8 +33,8 @@ class StatsOut(BaseModel):
     prompts_accepted: int
 
 
-class SessionIn(BaseModel):
-    duration_seconds: int
+class SessionIn(LogInput):
+    duration_seconds: int = Field(ge=0, le=86400, strict=True)
 
 
 Pin = Annotated[str, Field(pattern=r"^[0-9]{4}$")]
@@ -45,6 +49,6 @@ class PinChangeIn(BaseModel):
     new_pin: Pin
 
 
-class PromptIn(BaseModel):
-    prompt: str
-    accepted: bool
+class PromptIn(LogInput):
+    prompt_id: int = Field(ge=0, le=7, strict=True)
+    accepted: StrictBool

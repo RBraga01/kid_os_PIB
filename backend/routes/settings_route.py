@@ -10,18 +10,20 @@ router = APIRouter()
 
 @router.post("/verify-pin")
 async def unlock_parent_panel(data: PinVerifyIn) -> dict:
-    record_pin_attempt()
-    if not await verify_pin(data.pin):
+    await record_pin_attempt()
+    generation = await verify_pin(data.pin)
+    if generation is None:
         raise HTTPException(status_code=401, detail="Invalid PIN")
-    return {"success": True, "token": issue_session()}
+    return {"success": True, "token": issue_session(generation)}
 
 
 @router.put("/pin", dependencies=[Depends(require_parent)])
 async def update_pin(data: PinChangeIn) -> dict:
-    record_pin_attempt()
-    if not await change_pin(data.current_pin, data.new_pin):
+    await record_pin_attempt()
+    generation = await change_pin(data.current_pin, data.new_pin)
+    if generation is None:
         raise HTTPException(status_code=401, detail="Invalid current PIN")
-    return {"success": True, "token": issue_session()}
+    return {"success": True, "token": issue_session(generation)}
 
 
 @router.post("/lock", dependencies=[Depends(require_parent)])

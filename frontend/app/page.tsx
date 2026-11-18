@@ -1,8 +1,7 @@
 'use client'
 
-import { useCallback, useEffect } from 'react'
+import { useCallback } from 'react'
 import { useScreen } from '@/store/useScreen'
-import { usePhrases } from '@/store/usePhrases'
 import { useRealWorldPrompt } from '@/hooks/useRealWorldPrompt'
 import FaceScreen from '@/components/face/FaceScreen'
 import ActivityPicker from '@/components/activities/ActivityPicker'
@@ -19,10 +18,6 @@ export default function Home() {
   const screen = useScreen((s) => s.screen)
   const setScreen = useScreen((s) => s.setScreen)
   const { prompt, showPrompt, accept, dismiss } = useRealWorldPrompt()
-  const loadPhrases = usePhrases((s) => s.load)
-
-  useEffect(() => { loadPhrases() }, [loadPhrases])
-
   const goFace = useCallback(() => setScreen('face'), [setScreen])
 
   const onActivityComplete = useCallback(() => {

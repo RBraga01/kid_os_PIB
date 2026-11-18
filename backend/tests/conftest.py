@@ -1,6 +1,7 @@
 import pytest_asyncio
 from httpx import AsyncClient, ASGITransport
 import database
+import kiosk_writes
 import routes.phrases as phrases_route
 import parent_access
 
@@ -9,10 +10,11 @@ import parent_access
 async def setup_test_db(tmp_path, monkeypatch):
     db_path = tmp_path / "test.db"
     monkeypatch.setattr(database, "DB_PATH", db_path)
-    monkeypatch.setattr(phrases_route, "AUDIO_DIR", tmp_path / "audio")
+    monkeypatch.setattr(phrases_route, "PRIVATE_AUDIO_DIR", tmp_path / "private-audio")
+    monkeypatch.setattr(phrases_route, "GENERIC_AUDIO_DIR", tmp_path / "generic-audio")
     monkeypatch.delenv("KIDOS_PIPER_MODEL", raising=False)
+    kiosk_writes._writes.clear()
     parent_access.revoke_session()
-    parent_access._attempts.clear()
     await parent_access.set_local_pin("2468")
 
 

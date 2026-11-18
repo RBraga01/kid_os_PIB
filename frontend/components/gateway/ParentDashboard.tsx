@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { fetchStats, changePin, lockParentPanel, type Stats } from '@/lib/api'
+import { fetchStats, clearHistory, changePin, lockParentPanel, type Stats } from '@/lib/api'
 import { useVoiceSettings } from '@/store/useVoiceSettings'
 import { useAudio } from '@/hooks/useAudio'
 import { UI_AUDIO } from '@/lib/uiAudio'
@@ -71,6 +71,7 @@ export default function ParentDashboard({ onClose }: Props) {
   const [newPin, setNewPin] = useState('')
   const [confirmPin, setConfirmPin] = useState('')
   const [pinStatus, setPinStatus] = useState<PinStatus>('idle')
+  const [historyStatus, setHistoryStatus] = useState<'idle' | 'clearing' | 'cleared' | 'error'>('idle')
 
   const volume = useVoiceSettings((s) => s.volume)
   const rate = useVoiceSettings((s) => s.rate)
@@ -105,6 +106,14 @@ export default function ParentDashboard({ onClose }: Props) {
       setNewPin('')
       setConfirmPin('')
     }
+  }
+
+  const handleClearHistory = async () => {
+    if (!window.confirm('Apagar todos os registos de utilização deste dispositivo?')) return
+    setHistoryStatus('clearing')
+    const cleared = await clearHistory()
+    setHistoryStatus(cleared ? 'cleared' : 'error')
+    if (cleared) setStats(await fetchStats())
   }
 
   const pinLabel =
@@ -148,6 +157,16 @@ export default function ParentDashboard({ onClose }: Props) {
       ) : (
         <p className="text-white/40 text-center py-4">Estatísticas indisponíveis.</p>
       )}
+
+      <button
+        onClick={handleClearHistory}
+        disabled={historyStatus === 'clearing'}
+        className="self-start text-sm text-red-300 underline disabled:opacity-50"
+      >
+        Apagar histórico de utilização
+      </button>
+      {historyStatus === 'cleared' && <p role="status">Histórico apagado.</p>}
+      {historyStatus === 'error' && <p role="status">Não foi possível apagar o histórico.</p>}
 
       <SectionLabel>Voz</SectionLabel>
       <div className="flex flex-col gap-3 bg-white/5 rounded-2xl p-4">

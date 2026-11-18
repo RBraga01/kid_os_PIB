@@ -15,7 +15,7 @@ Kid OS PIB is an experimental character for short, supervised play with young ch
 | --- | --- |
 | Tap the character for reactions or swipe through expressions | See today's local activity and session totals |
 | Play colours, animals, bubbles, memory or counting | Change the PIN and adjust audio playback |
-| Get a suggestion for offline play after a game | Edit phrases and optionally render them with Piper |
+| Get a suggestion for offline play after a game | Clear usage history and preview custom phrases rendered with Piper |
 
 The app works without an account, telemetry or an internet connection after setup. Audio is optional. The interface is in European Portuguese today. English is the next planned language option. [Roadmap](ROADMAP.md).
 
@@ -57,5 +57,7 @@ This is a development preview of a single device kiosk. The browser flow and aut
 [Project history and prototype photos](docs/history.md) · [Roadmap](ROADMAP.md) · [Kiosk screenshot](docs/media/kiosk.png)
 
 [Setup](docs/setup.md) · [Privacy and deletion](PRIVACY.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+Existing installations with generated audio need to follow the [audio upgrade guide](docs/audio-upgrade.md) before starting the frontend.
 
 The licence for the public release is pending. [Third-party components](THIRD_PARTY_NOTICES.md) retain their own licences.

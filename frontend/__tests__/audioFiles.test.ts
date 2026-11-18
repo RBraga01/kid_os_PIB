@@ -13,10 +13,10 @@ const ALL_TRIGGERS: PhraseTrigger[] = [
 ]
 
 describe('getPhraseFile', () => {
-  it('returns a /audio/ path for every trigger', () => {
+  it('returns a /generic-audio/ path for every trigger', () => {
     for (const trigger of ALL_TRIGGERS) {
       const file = getPhraseFile(trigger)
-      expect(file).toMatch(/^\/audio\/.+\.wav$/)
+      expect(file).toMatch(/^\/generic-audio\/.+\.wav$/)
     }
   })
 
@@ -30,7 +30,7 @@ describe('getPhraseFile', () => {
     for (const trigger of ALL_TRIGGERS) {
       for (let i = 0; i < 20; i++) {
         const file = getPhraseFile(trigger)
-        expect(file).toMatch(new RegExp(`/audio/${trigger}_[012]\\.wav`))
+        expect(file).toMatch(new RegExp(`/generic-audio/${trigger}_[012]\\.wav`))
       }
     }
   })
