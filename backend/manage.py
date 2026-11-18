@@ -17,7 +17,7 @@ def main() -> None:
         asyncio.run(set_local_pin(pin))
     except ValueError as exc:
         parser.exit(1, f"{exc}\n")
-    print("PIN saved. Restart the backend if it was already running.")
+    print("PIN saved. Existing parent sessions have been invalidated.")
 
 
 if __name__ == "__main__":

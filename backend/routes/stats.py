@@ -1,11 +1,23 @@
 from datetime import datetime, timezone
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 import aiosqlite
 import database
 from models import StatsOut
 from parent_access import require_parent
 
 router = APIRouter(dependencies=[Depends(require_parent)])
+
+
+@router.delete('/history', status_code=204)
+async def clear_history():
+    async with aiosqlite.connect(database.DB_PATH) as db:
+        await db.execute('PRAGMA secure_delete = ON')
+        await db.execute('BEGIN IMMEDIATE')
+        await db.execute('DELETE FROM activities_log')
+        await db.execute('DELETE FROM prompts_log')
+        await db.execute('DELETE FROM sessions')
+        await db.commit()
+    return Response(status_code=204)
 
 
 @router.get("/today", response_model=StatsOut)

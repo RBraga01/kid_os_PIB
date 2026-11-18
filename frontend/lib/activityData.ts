@@ -19,12 +19,12 @@ export interface Animal {
 }
 
 export const ANIMALS: readonly Animal[] = [
-  { name: 'Cão', emoji: '🐕', audioFile: '/audio/animal_cao.wav' },
-  { name: 'Gato', emoji: '🐱', audioFile: '/audio/animal_gato.wav' },
-  { name: 'Pato', emoji: '🦆', audioFile: '/audio/animal_pato.wav' },
-  { name: 'Vaca', emoji: '🐄', audioFile: '/audio/animal_vaca.wav' },
-  { name: 'Porco', emoji: '🐷', audioFile: '/audio/animal_porco.wav' },
-  { name: 'Peixe', emoji: '🐟', audioFile: '/audio/animal_peixe.wav' },
+  { name: 'Cão', emoji: '🐕', audioFile: '/generic-audio/animal_cao.wav' },
+  { name: 'Gato', emoji: '🐱', audioFile: '/generic-audio/animal_gato.wav' },
+  { name: 'Pato', emoji: '🦆', audioFile: '/generic-audio/animal_pato.wav' },
+  { name: 'Vaca', emoji: '🐄', audioFile: '/generic-audio/animal_vaca.wav' },
+  { name: 'Porco', emoji: '🐷', audioFile: '/generic-audio/animal_porco.wav' },
+  { name: 'Peixe', emoji: '🐟', audioFile: '/generic-audio/animal_peixe.wav' },
 ]
 
 export const MEMORY_EMOJIS = ['🐕', '🐱', '🦆', '🐄'] as const

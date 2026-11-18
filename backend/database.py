@@ -40,9 +40,13 @@ CREATE TABLE IF NOT EXISTS settings (
     key   TEXT PRIMARY KEY,
     value TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS pin_attempts (
+    attempted_at REAL NOT NULL
+);
 """
 
-_SEED_PHRASES = [
+SEED_PHRASES = [
     ('boop',      'Ai!',                   'boop_0.wav'),
     ('boop',      'Para com isso!',        'boop_1.wav'),
     ('boop',      'Fizeste-me rir!',       'boop_2.wav'),
@@ -77,6 +81,6 @@ async def init_db() -> None:
         if (await cursor.fetchone())[0] == 0:
             await db.executemany(
                 'INSERT INTO phrases (trigger, text, wav_file) VALUES (?, ?, ?)',
-                _SEED_PHRASES,
+                SEED_PHRASES,
             )
         await db.commit()

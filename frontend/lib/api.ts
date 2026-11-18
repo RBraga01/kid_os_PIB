@@ -1,3 +1,5 @@
+import { ALL_PROMPTS } from './realWorldPrompts'
+
 const API_BASE = 'http://127.0.0.1:8100'
 let parentToken: string | null = null
 
@@ -65,6 +67,15 @@ export async function fetchStats(): Promise<Stats | null> {
   }
 }
 
+export async function clearHistory(): Promise<boolean> {
+  try {
+    const res = await fetch(`${API_BASE}/stats/history`, { method: 'DELETE', headers: parentHeaders() })
+    return res.ok
+  } catch {
+    return false
+  }
+}
+
 export async function logSession(duration_seconds: number): Promise<void> {
   try {
     await fetch(`${API_BASE}/sessions`, {
@@ -83,11 +94,13 @@ export async function verifyPin(pin: string): Promise<boolean> {
 }
 
 export async function logPrompt(prompt: string, accepted: boolean): Promise<void> {
+  const promptId = ALL_PROMPTS.indexOf(prompt)
+  if (promptId === -1) return
   try {
     await fetch(`${API_BASE}/prompts`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt, accepted }),
+      body: JSON.stringify({ prompt_id: promptId, accepted }),
     })
   } catch {
     // non-critical
@@ -105,12 +118,10 @@ export interface Phrase {
   wav_file: string
 }
 
-export type PlaybackPhrase = Pick<Phrase, 'wav_file'>
-
-export async function fetchPlaybackPhrases(): Promise<Record<string, PlaybackPhrase[]> | null> {
+export async function fetchPhraseAudio(id: number, signal: AbortSignal): Promise<Blob | null> {
   try {
-    const res = await fetch(`${API_BASE}/phrases/playback`)
-    return res.ok ? await res.json() : null
+    const res = await fetch(`${API_BASE}/phrases/${id}/audio`, { headers: parentHeaders(), signal })
+    return res.ok ? await res.blob() : null
   } catch {
     return null
   }

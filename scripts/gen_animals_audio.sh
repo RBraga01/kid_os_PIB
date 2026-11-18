@@ -4,7 +4,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-AUDIO_DIR="$SCRIPT_DIR/../frontend/public/audio"
+AUDIO_DIR="$SCRIPT_DIR/../frontend/public/generic-audio"
 MODEL="${1:?Usage: bash scripts/gen_animals_audio.sh MODEL_PATH}"
 
 if [[ ! -f "$MODEL" ]]; then

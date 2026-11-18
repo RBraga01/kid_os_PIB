@@ -1,8 +1,7 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
-import { usePhrases } from '@/store/usePhrases'
-import { fetchPhrases, createPhrase, updatePhrase, deletePhrase, type Phrase } from '@/lib/api'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { fetchPhrases, fetchPhraseAudio, createPhrase, updatePhrase, deletePhrase, type Phrase } from '@/lib/api'
 import { useAudio } from '@/hooks/useAudio'
 
 interface TriggerMeta {
@@ -27,7 +26,9 @@ type AddState = { trigger: string; text: string; status: 'idle' | 'loading' | 'o
 export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
   const [phrases, setPhrases] = useState<Record<string, Phrase[]>>({})
   const [unavailable, setUnavailable] = useState(false)
-  const refreshPlayback = usePhrases((s) => s.refresh)
+  const [audioUnavailable, setAudioUnavailable] = useState(false)
+  const previewCleanup = useRef<(() => void) | null>(null)
+  const active = useRef(false)
   const refresh = useCallback(() => fetchPhrases().then((data) => {
     setUnavailable(data === null)
     setPhrases(data ?? {})
@@ -35,6 +36,35 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
 
   useEffect(() => { void refresh() }, [refresh])
   const { play } = useAudio()
+
+  useEffect(() => {
+    active.current = true
+    return () => {
+      active.current = false
+      previewCleanup.current?.()
+    }
+  }, [])
+
+  const preview = async (id: number) => {
+    if (!active.current) return
+    previewCleanup.current?.()
+    setAudioUnavailable(false)
+    const controller = new AbortController()
+    previewCleanup.current = () => controller.abort()
+    const audio = await fetchPhraseAudio(id, controller.signal)
+    if (controller.signal.aborted) return
+    if (!audio) {
+      setAudioUnavailable(true)
+      return
+    }
+    const url = URL.createObjectURL(audio)
+    const release = () => URL.revokeObjectURL(url)
+    const stop = play(url, release)
+    previewCleanup.current = () => {
+      stop?.()
+      release()
+    }
+  }
 
   const [open, setOpen] = useState<string | null>(null)
   const [editing, setEditing] = useState<EditState>(null)
@@ -60,9 +90,9 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
       setAdding(a => a && { ...a, status: 'err' })
       return
     }
-    await Promise.all([refresh(), refreshPlayback()])
+    await refresh()
     setAdding(null)
-    if (result.audio_generated) play(`/audio/${result.wav_file}`)
+    if (result.audio_generated) void preview(result.id)
   }
 
   const startEdit = (phrase: Phrase) => {
@@ -75,16 +105,16 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
     setEditStatus('loading')
     const result = await updatePhrase(editing.id, editing.text.trim())
     if (!result) { setEditStatus('err'); return }
-    await Promise.all([refresh(), refreshPlayback()])
+    await refresh()
     setEditStatus('ok')
-    if (result.audio_generated) play(`/audio/${(phrases[open ?? ''] ?? []).find(p => p.id === editing.id)?.wav_file ?? ''}`)
+    if (result.audio_generated) void preview(editing.id)
     setTimeout(() => { setEditing(null); setEditStatus('idle') }, 1200)
   }
 
   const handleDelete = async (id: number) => {
     setDeleting(id)
     await deletePhrase(id)
-    await Promise.all([refresh(), refreshPlayback()])
+    await refresh()
     setDeleting(null)
   }
 
@@ -101,10 +131,11 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
       </div>
 
       <p className="text-white/40 text-xs">
-        Toca numa zona para ver, adicionar ou editar frases. O áudio é gerado no dispositivo quando o Piper está configurado.
+        O áudio personalizado é gerado no dispositivo com o Piper e pode ser ouvido neste painel. O quiosque usa as frases de origem.
       </p>
 
       {unavailable && <p role="status">Frases indisponíveis. Volta a abrir o painel.</p>}
+      {audioUnavailable && <p role="status">Áudio indisponível. Confirma a sessão e a configuração do Piper.</p>}
       <div className="flex flex-col gap-2">
         {TRIGGERS.map(({ key, label, emoji }) => {
           const list = phrases[key] ?? []
@@ -171,7 +202,7 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
                           <div className="flex items-center gap-2">
                             <span className="flex-1 text-sm text-white/80">{phrase.text}</span>
                             <button
-                              onClick={() => play(`/audio/${phrase.wav_file}`)}
+                              onClick={() => void preview(phrase.id)}
                               title="Ouvir"
                               className="text-white/30 hover:text-amber-400 text-base px-1"
                             >

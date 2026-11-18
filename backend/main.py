@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from database import init_db
+from request_limits import LimitWriteBody
 from routes.health import router as health_router
 from routes.activities import router as activities_router
 from routes.stats import router as stats_router
@@ -35,6 +36,7 @@ async def protect_local_requests(request: Request, call_next):
     response.headers["Cache-Control"] = "no-store"
     return response
 
+app.add_middleware(LimitWriteBody, max_bytes=4096)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=KIOSK_ORIGINS,

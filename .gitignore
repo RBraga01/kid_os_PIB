@@ -33,4 +33,7 @@ output/
 *.webm
 *.mp4
 frontend/public/audio/*
-!frontend/public/audio/.gitkeep
+frontend/public/generic-audio/*
+!frontend/public/generic-audio/.gitkeep
+backend/private_audio/
+backend/legacy_audio/

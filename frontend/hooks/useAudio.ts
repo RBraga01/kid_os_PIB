@@ -5,7 +5,7 @@ import { useVoiceSettings } from '@/store/useVoiceSettings'
 let _shared: HTMLAudioElement | null = null
 
 interface AudioHook {
-  play: (src: string, onEnded?: () => void) => void
+  play: (src: string, onEnded?: () => void) => (() => void) | undefined
 }
 
 function playViaBrowser(
@@ -13,7 +13,7 @@ function playViaBrowser(
   volume: number,
   rate: number,
   onEnded?: () => void,
-): void {
+): (() => void) | undefined {
   if (typeof window === 'undefined' || !window.Audio) {
     onEnded?.()
     return
@@ -37,6 +37,11 @@ function playViaBrowser(
     audio.addEventListener('error', finish, { once: true })
   }
   audio.play()?.catch(finish)
+  return () => {
+    if (_shared !== audio) return
+    _shared = null
+    audio.pause()
+  }
 }
 
 export function useAudio(): AudioHook {
@@ -47,7 +52,7 @@ export function useAudio(): AudioHook {
     (src: string, onEnded?: () => void) => {
       if (typeof window === 'undefined') return
 
-      playViaBrowser(src, volume, rate, onEnded)
+      return playViaBrowser(src, volume, rate, onEnded)
     },
     [volume, rate],
   )
