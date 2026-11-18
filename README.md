@@ -60,4 +60,6 @@ This is a development preview of a single device kiosk. The browser flow and aut
 
 Existing installations with generated audio need to follow the [audio upgrade guide](docs/audio-upgrade.md) before starting the frontend.
 
-The licence for the public release is pending. [Third-party components](THIRD_PARTY_NOTICES.md) retain their own licences.
+## Licensing
+
+Kid OS PIB's project-owned source code is licensed under [GPL-3.0-only](LICENSE). The prototype photographs are included in the project documentation with the owner's permission and all rights reserved. See the [photograph rights, third-party licences and historical notice](THIRD_PARTY_NOTICES.md).
