@@ -17,7 +17,7 @@
     "@xstate/react": "^5.0.5",
     "next": "15.5.29",
     "react": "^18",
-    "react-dom": "^18",
+    "react-dom": "^19",
     "xstate": "^5.31.1",
     "zustand": "^5.0.13"
   },
@@ -27,7 +27,7 @@
     "@testing-library/user-event": "^14.6.1",
     "@types/node": "^20",
     "@types/react": "^18",
-    "@types/react-dom": "^18",
+    "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.0.2",
     "eslint": "^8",
     "eslint-config-next": "15.5.29",
