@@ -1,0 +1,36 @@
+# Local dependencies and build output
+node_modules/
+.venv/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+output/
+.playwright-cli/
+
+# Device and household data
+.env
+.env.*
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+*.pem
+*.key
+*.onnx
+*.onnx.json
+*.wav
+*.ogg
+*.mp3
+*.flac
+*.webm
+*.mp4
+frontend/public/audio/*
+!frontend/public/audio/.gitkeep

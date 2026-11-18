@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: oklch(88% 0.10 76);
+  touch-action: none;
+}
+
+/* SVG face transitions */
+.face-base        { transition: fill 0.4s ease; }
+.face-cheek       { transition: opacity 0.4s ease; }
+.face-eye         {
+  transition: transform 0.3s ease;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.face-mouth       { transition: opacity 0.18s ease; }
+.face-sleepy-zs   { transition: opacity 0.5s ease; }
+
+#browL { d: path("M 286,118 Q 332,104 376,114"); transition: d 0.35s ease; }
+#browR { d: path("M 648,114 Q 692,104 738,118"); transition: d 0.35s ease; }
+
+/* ZzZz float animation */
+.z-letter {
+  font-weight: 700;
+  fill: oklch(52% 0.13 240);
+  animation: floatZ 2.6s ease-out infinite;
+}
+.z-s { font-size: 32px; animation-delay: 0s;   }
+.z-m { font-size: 48px; animation-delay: 0.8s; }
+.z-l { font-size: 64px; animation-delay: 1.6s; }
+
+@keyframes floatZ {
+  0%   { transform: translateY(0);     opacity: 0; }
+  12%  { opacity: 1; }
+  80%  { opacity: 0.7; }
+  100% { transform: translateY(-68px); opacity: 0; }
+}
+
+#pupilL, #pupilR { transition: cx 0.3s ease-out, cy 0.3s ease-out; }
