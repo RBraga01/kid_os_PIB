@@ -3,7 +3,6 @@
 **An offline play companion for a Raspberry Pi touchscreen.**
 
 [![CI](https://github.com/RBraga01/kid_os_PIB/actions/workflows/ci.yml/badge.svg)](https://github.com/RBraga01/kid_os_PIB/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-238636)](LICENSE)
 [![Interface: pt-PT](https://img.shields.io/badge/interface-pt--PT-525fb8)](#what-you-can-try)
 
 ![Kid OS PIB character on the kiosk touchscreen](docs/media/kiosk.png)
@@ -57,4 +56,4 @@ This is a development preview of a single device kiosk. The browser flow and aut
 
 [Setup](docs/setup.md) · [Privacy and deletion](PRIVACY.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
-Project code and documentation are under [MIT](LICENSE). [Third-party components](THIRD_PARTY_NOTICES.md) retain their own licences.
+The licence for the public release is pending. [Third-party components](THIRD_PARTY_NOTICES.md) retain their own licences.

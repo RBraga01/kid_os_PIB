@@ -1,6 +1,6 @@
 # Third-party components
 
-The [MIT licence](LICENSE) covers original project code and documentation. Installed dependencies retain their original terms. The inventories are in `frontend/package-lock.json` and `backend/requirements.txt`.
+Installed dependencies retain their original licence terms. The inventories are in `frontend/package-lock.json` and `backend/requirements.txt`.
 
 The Raspberry Pi and PIB names identify the hardware and ecosystem this independent project targets. Chromium, Piper, FFmpeg and voice models are separate components. Check a model's terms before use or redistribution.
 
