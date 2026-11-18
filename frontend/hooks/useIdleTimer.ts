@@ -1,15 +1,14 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useEffectEvent } from 'react'
 
 export function useIdleTimer(timeout: number, onIdle: () => void): void {
-  const onIdleRef = useRef(onIdle)
-  onIdleRef.current = onIdle
+  const notifyIdle = useEffectEvent(onIdle)
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>
 
     const reset = () => {
       clearTimeout(timer)
-      timer = setTimeout(() => onIdleRef.current(), timeout)
+      timer = setTimeout(notifyIdle, timeout)
     }
 
     reset()

@@ -28,11 +28,10 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
   const [phrases, setPhrases] = useState<Record<string, Phrase[]>>({})
   const [unavailable, setUnavailable] = useState(false)
   const refreshPlayback = usePhrases((s) => s.refresh)
-  const refresh = useCallback(async () => {
-    const data = await fetchPhrases()
+  const refresh = useCallback(() => fetchPhrases().then((data) => {
     setUnavailable(data === null)
     setPhrases(data ?? {})
-  }, [])
+  }), [])
 
   useEffect(() => { void refresh() }, [refresh])
   const { play } = useAudio()

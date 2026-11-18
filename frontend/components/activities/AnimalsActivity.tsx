@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { ANIMALS, shuffle, type Animal } from '@/lib/activityData'
 import { useAudio } from '@/hooks/useAudio'
 import { logActivity } from '@/lib/api'
@@ -22,7 +22,7 @@ export default function AnimalsActivity({ onComplete, onBack }: Props) {
   const [round, setRound] = useState(() => pickRound())
   const [correct, setCorrect] = useState(0)
   const [feedback, setFeedback] = useState<'right' | 'wrong' | null>(null)
-  const startRef = useRef(Date.now())
+  const [startedAt] = useState(Date.now)
   const { play } = useAudio()
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export default function AnimalsActivity({ onComplete, onBack }: Props) {
         const next = correct + 1
         setCorrect(next)
         if (next >= 5) {
-          const duration = Math.round((Date.now() - startRef.current) / 1000)
+          const duration = Math.round((Date.now() - startedAt) / 1000)
           await logActivity({ activity: 'animals', duration_seconds: duration, completed: true })
           onComplete()
           return

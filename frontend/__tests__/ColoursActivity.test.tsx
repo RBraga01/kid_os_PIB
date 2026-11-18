@@ -1,5 +1,5 @@
 import { render, fireEvent, act } from '@testing-library/react'
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import ColoursActivity from '@/components/activities/ColoursActivity'
 
 vi.mock('@/lib/api', () => ({
@@ -8,19 +8,19 @@ vi.mock('@/lib/api', () => ({
 
 describe('ColoursActivity', () => {
   it('renders a colour question', () => {
-    const { getByTestId } = render(<ColoursActivity onComplete={vi.fn()} />)
+    const { getByTestId } = render(<ColoursActivity onComplete={vi.fn()} onBack={vi.fn()} />)
     expect(getByTestId('colour-question')).toBeInTheDocument()
   })
 
   it('renders 4 colour option buttons', () => {
-    const { getAllByTestId } = render(<ColoursActivity onComplete={vi.fn()} />)
+    const { getAllByTestId } = render(<ColoursActivity onComplete={vi.fn()} onBack={vi.fn()} />)
     expect(getAllByTestId(/^colour-option-/).length).toBe(4)
   })
 
   it('calls onComplete after 5 correct answers', async () => {
     vi.useFakeTimers()
     const onComplete = vi.fn()
-    const { getAllByTestId, getByTestId } = render(<ColoursActivity onComplete={onComplete} />)
+    const { getAllByTestId, getByTestId } = render(<ColoursActivity onComplete={onComplete} onBack={vi.fn()} />)
 
     for (let i = 0; i < 5; i++) {
       const question = getByTestId('colour-question')
