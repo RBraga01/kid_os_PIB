@@ -8,4 +8,4 @@ Kiosk writes accept known activity and suggestion identifiers and bounded durati
 
 Report vulnerabilities through [GitHub private vulnerability reporting](https://github.com/RBraga01/kid_os_PIB/security/advisories/new) when available. Include the revision, affected component and a description using synthetic data. Keep household information, recordings, databases, credentials and device addresses out of reports.
 
-Pull request CI checks the frontend runtime dependency audit, tests, lint and build, and the backend tests. A separate weekly workflow runs the full npm audit. The [release checks](docs/release-readiness.md) track the unresolved development dependency advisory and the evidence needed before publication.
+Pull request CI checks the frontend runtime dependency audit, tests, lint and build, and the backend tests. A separate weekly workflow runs the full npm audit. The [release checks](docs/release-readiness.md) record the dependency assessment and the evidence needed before publication.
