@@ -5,15 +5,25 @@
 | Gate | Evidence or remaining work |
 | --- | --- |
 | Source history and secrets | Gitleaks and a targeted personal-data review covered the history reachable from local branches, tags and the remote branch and pull request heads on 18 November 2026. No credential or household record was identified. The scan included filenames, text blobs, commit email domains and the three binary images. Repeat it for the release candidate. |
-| Media | The two JPEGs retain JFIF and a colour profile. The PNG contains only image chunks. Visual review found no person, personal label or address. A workshop background and a corner of another screen remain visible in both photos. The maintainer needs to confirm permission to publish the photos and accept the framing. |
-| Audio and authentication | Custom audio is outside static assets and requires a parent session. Check the legacy upgrade, authenticated preview, PIN change, recovery and expiration on the release candidate. |
-| Kiosk logging | Kiosk writes have format, duration, body-size, rate and storage limits. Parent-only history clearing covers all three logs. |
-| Dependencies | Production npm audit found zero vulnerabilities on 18 November 2026. The development `picomatch` advisory below remains open. |
+| Media | The maintainer owns both prototype photos and authorised their use in the repository on 18 November 2026. The JPEGs retain JFIF and a colour profile. The PNG contains only image chunks. Visual review found no person, personal label or address. A workshop background and a corner of another screen are visible in both photos. |
+| Audio and authentication | Custom audio is outside static assets and requires a parent session. Automated checks cover the legacy directory guard, PIN change, recovery and expiration. A desktop Chromium smoke test confirmed the parent gesture, PIN entry and authenticated preview with a synthetic WAV. The same endpoint returned 401 without a parent session. |
+| Kiosk logging | Automated tests cover identifier, duration, body-size, rate and storage limits. The desktop smoke test cleared a synthetic usage record through the parent panel and verified that the screen-time total returned to zero. |
+| Dependencies | Both the full and production npm audits reported zero vulnerabilities after GitHub withdrew the `picomatch` advisory on 18 November 2026. See the dependency review below. |
 | Licence and attribution | The release licence is undecided. Commit `e7417c49` contains the original MIT notice, which remains in history. The maintainer needs to decide the release licence and review the historical notice and [third-party attribution](../THIRD_PARTY_NOTICES.md). |
-| CI and device | Require the Backend and Frontend CI jobs to pass on the release candidate. On Raspberry Pi OS, verify touch input, generic playback, parent-only preview with Piper, recovery and history clearing. |
+| CI and device | The hardening merge `f9cd883` passed Backend and Frontend CI. Keep both checks required on the release candidate. Physical touchscreen and Piper verification on Raspberry Pi OS is pending. |
 | GitHub | `main` requires a pull request and both CI checks. Force pushes and deletion are blocked. Dependabot alerts and security updates are enabled. Enable and verify private vulnerability reporting when GitHub makes it available for the repository. |
 | Final review | The maintainer reviews the final history, media, licensing and device evidence before authorizing any visibility change. |
 
-## Open development advisory
+## Dependency review
 
-The lockfile resolves `picomatch` 2.3.2 through Tailwind's `chokidar` (`anymatch`, `readdirp`) and `micromatch`, and 4.0.7 through Vitest, Vite via `@vitejs/plugin-react`, and Vitest's `tinyglobby`/`fdir` chain. On 18 November 2026 the advisory listed releases through 4.0.7 as affected and had no patched release. These paths process project and test file globs during development and builds. Parent and kiosk input are processed at runtime and do not supply those globs. This advisory remains a release item until fixed or explicitly accepted by the maintainer. [GitHub advisory GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)
+GitHub withdrew [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) on 18 November 2026. The advisory had listed versions through 4.0.7. The lockfile resolves 2.3.2 through Tailwind's `chokidar` (`anymatch`, `readdirp`) and `micromatch`, and 4.0.7 through Vitest, Vite and Vitest's `tinyglobby`/`fdir` chain. These paths consume project and test file globs. The production dependency tree contains no `picomatch`, and app input does not supply those globs.
+
+At the time of review, repository Dependabot alert #1 still showed as open. Its advisory has been withdrawn and both npm audits pass without a dependency change or a risk exception. Keep alerts enabled and check the alert again at release review.
+
+## Raspberry Pi validation
+
+Use a clean clone, a fresh database and synthetic content on Raspberry Pi OS. Record the commit, OS and Chromium versions with the result.
+
+1. Start both loopback services and open Chromium in kiosk mode. Check wake, touch zones, one activity and the parent gesture on the physical screen.
+2. Generate the generic clips and verify that they play. Configure Piper and preview a synthetic custom phrase in the parent panel.
+3. Recover the PIN from a second device terminal while the panel is open. Verify that the old session loses API access. Unlock with the new PIN and clear the synthetic activity history.
