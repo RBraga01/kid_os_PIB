@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { COLOURS, shuffle, type Colour } from '@/lib/activityData'
 import { logActivity } from '@/lib/api'
 import { useAudio } from '@/hooks/useAudio'
@@ -22,12 +22,8 @@ export default function ColoursActivity({ onComplete, onBack }: Props) {
   const [round, setRound] = useState(() => pickRound())
   const [correct, setCorrect] = useState(0)
   const [feedback, setFeedback] = useState<'right' | 'wrong' | null>(null)
-  const startRef = useRef(Date.now())
+  const [startedAt] = useState(Date.now)
   const { play } = useAudio()
-
-  useEffect(() => {
-    startRef.current = Date.now()
-  }, [])
 
   useEffect(() => {
     play(UI_AUDIO.coresPergunta)
@@ -45,7 +41,7 @@ export default function ColoursActivity({ onComplete, onBack }: Props) {
         const next = correct + 1
         setCorrect(next)
         if (next >= 5) {
-          const duration = Math.round((Date.now() - startRef.current) / 1000)
+          const duration = Math.round((Date.now() - startedAt) / 1000)
           await logActivity({ activity: 'colours', duration_seconds: duration, completed: true })
           onComplete()
           return

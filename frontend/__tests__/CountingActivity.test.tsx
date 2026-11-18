@@ -9,7 +9,7 @@ vi.mock('@/lib/api', () => ({
 
 describe('CountingActivity', () => {
   it('renders dot count between 1 and 5', () => {
-    const { getByTestId } = render(<CountingActivity onComplete={vi.fn()} />)
+    const { getByTestId } = render(<CountingActivity onComplete={vi.fn()} onBack={vi.fn()} />)
     const dots = getByTestId('dot-area')
     const count = parseInt(dots.getAttribute('data-count')!)
     expect(count).toBeGreaterThanOrEqual(1)
@@ -17,14 +17,14 @@ describe('CountingActivity', () => {
   })
 
   it('renders 5 number buttons', () => {
-    const { getAllByTestId } = render(<CountingActivity onComplete={vi.fn()} />)
+    const { getAllByTestId } = render(<CountingActivity onComplete={vi.fn()} onBack={vi.fn()} />)
     expect(getAllByTestId(/^number-btn-/).length).toBe(5)
   })
 
   it('calls onComplete after 5 correct answers', async () => {
     vi.useFakeTimers()
     const onComplete = vi.fn()
-    const { getByTestId, getAllByTestId } = render(<CountingActivity onComplete={onComplete} />)
+    const { getByTestId, getAllByTestId } = render(<CountingActivity onComplete={onComplete} onBack={vi.fn()} />)
 
     for (let i = 0; i < 5; i++) {
       const dotArea = getByTestId('dot-area')

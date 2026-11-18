@@ -19,17 +19,17 @@ describe('AnimalsActivity', () => {
   })
 
   it('renders 4 animal name options', () => {
-    const { getAllByTestId } = render(<AnimalsActivity onComplete={vi.fn()} />)
+    const { getAllByTestId } = render(<AnimalsActivity onComplete={vi.fn()} onBack={vi.fn()} />)
     expect(getAllByTestId(/^animal-option-/).length).toBe(4)
   })
 
   it('plays audio on mount', () => {
-    render(<AnimalsActivity onComplete={vi.fn()} />)
+    render(<AnimalsActivity onComplete={vi.fn()} onBack={vi.fn()} />)
     expect(mockPlay).toHaveBeenCalledTimes(1)
   })
 
   it('plays audio again on replay button', () => {
-    const { getByTestId } = render(<AnimalsActivity onComplete={vi.fn()} />)
+    const { getByTestId } = render(<AnimalsActivity onComplete={vi.fn()} onBack={vi.fn()} />)
     mockPlay.mockClear()
     fireEvent.click(getByTestId('replay-audio'))
     expect(mockPlay).toHaveBeenCalledTimes(1)
@@ -37,7 +37,7 @@ describe('AnimalsActivity', () => {
 
   it('calls onComplete after 5 correct answers', async () => {
     const onComplete = vi.fn()
-    const { getAllByTestId, getByTestId } = render(<AnimalsActivity onComplete={onComplete} />)
+    const { getAllByTestId, getByTestId } = render(<AnimalsActivity onComplete={onComplete} onBack={vi.fn()} />)
 
     for (let i = 0; i < 5; i++) {
       const question = getByTestId('animal-question')

@@ -18,7 +18,7 @@ export default function CountingActivity({ onComplete, onBack }: Props) {
   const [count, setCount] = useState(randomCount)
   const [correct, setCorrect] = useState(0)
   const [feedback, setFeedback] = useState<'right' | 'wrong' | null>(null)
-  const startRef = useRef(Date.now())
+  const [startedAt] = useState(Date.now)
   const doneRef = useRef(false)
   const { play } = useAudio()
 
@@ -36,16 +36,15 @@ export default function CountingActivity({ onComplete, onBack }: Props) {
     setTimeout(() => {
       setFeedback(null)
       if (isCorrect) {
-        setCorrect((prev) => {
-          const next = prev + 1
-          if (next >= 5 && !doneRef.current) {
-            doneRef.current = true
-            const duration = Math.round((Date.now() - startRef.current) / 1000)
-            logActivity({ activity: 'counting', duration_seconds: duration, completed: true })
-              .then(onComplete)
-          }
-          return next
-        })
+        const next = correct + 1
+        setCorrect(next)
+        if (next >= 5) {
+          doneRef.current = true
+          const duration = Math.round((Date.now() - startedAt) / 1000)
+          void logActivity({ activity: 'counting', duration_seconds: duration, completed: true })
+            .then(onComplete)
+          return
+        }
       }
       setCount(randomCount())
     }, 600)

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useRef } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { logActivity } from '@/lib/api'
 
 function playPop() {
@@ -65,35 +65,33 @@ export default function BubblePopActivity({
     Array.from({ length: INITIAL_BUBBLE_COUNT }, (_, i) => makeBubble(i)),
   )
   const [pops, setPops] = useState(0)
-  const startRef = useRef(Date.now())
-  const doneRef = useRef(false)
+  const [startedAt] = useState(Date.now)
+  const poppedIds = useRef(new Set<number>())
+  const completed = useRef(false)
 
-  const handlePop = useCallback(
-    async (id: number) => {
-      if (doneRef.current) return
-      playPop()
+  useEffect(() => {
+    if (pops !== TARGET_POPS || completed.current) return
+    completed.current = true
+    const duration = Math.round((Date.now() - startedAt) / 1000)
+    void logActivity({ activity: 'bubble-pop', duration_seconds: duration, completed: true })
+      .then(onComplete)
+  }, [onComplete, pops, startedAt])
 
-      setBubbles((prev) => {
-        const updated = prev.map((b) => (b.id === id ? { ...b, popped: true } : b))
-        const alive = updated.filter((b) => !b.popped)
-        const newBubble = makeBubble(nextIdRef.current++)
-        return alive.length < 4 ? [...updated, newBubble] : updated
-      })
+  const handlePop = (id: number) => {
+    const popped = poppedIds.current
+    if (popped.size >= TARGET_POPS || popped.has(id)) return
+    popped.add(id)
+    playPop()
 
-      setPops((prev) => {
-        const next = prev + 1
-        if (next >= TARGET_POPS && !doneRef.current) {
-          doneRef.current = true
-          const duration = Math.round((Date.now() - startRef.current) / 1000)
-          logActivity({ activity: 'bubble-pop', duration_seconds: duration, completed: true }).then(
-            onComplete,
-          )
-        }
-        return next
-      })
-    },
-    [onComplete],
-  )
+    const newBubble = makeBubble(nextIdRef.current++)
+    setBubbles((previous) => {
+      const updated = previous.map((bubble) => (bubble.id === id ? { ...bubble, popped: true } : bubble))
+      const alive = updated.filter((bubble) => !bubble.popped).length
+      return alive < 4 ? [...updated, newBubble] : updated
+    })
+
+    setPops(popped.size)
+  }
 
   return (
     <div className="relative h-full overflow-hidden select-none">

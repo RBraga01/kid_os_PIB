@@ -62,7 +62,10 @@ export default function FaceScreen() {
     }
   }, [gestureUnlock, setScreen])
 
-  const sessionStartRef = useRef(Date.now())
+  const sessionStartRef = useRef(0)
+  useEffect(() => {
+    sessionStartRef.current = Date.now()
+  }, [])
 
   useIdleTimer(50_000, () => play(getPhraseFile('idle_warn')))
   useIdleTimer(60_000, () => {

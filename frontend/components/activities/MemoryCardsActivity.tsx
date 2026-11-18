@@ -28,12 +28,21 @@ export default function MemoryCardsActivity({
   const [cards, setCards] = useState<Card[]>(makeCards)
   const flippedIds = useRef<number[]>([])
   const lockRef = useRef(false)
-  const startRef = useRef(Date.now())
+  const [startedAt] = useState(Date.now)
+  const completed = useRef(false)
   const { play } = useAudio()
 
   useEffect(() => {
     play(UI_AUDIO.memoria)
   }, [play])
+
+  useEffect(() => {
+    if (completed.current || !cards.every((card) => card.matched)) return
+    completed.current = true
+    const duration = Math.round((Date.now() - startedAt) / 1000)
+    void logActivity({ activity: 'memory-cards', duration_seconds: duration, completed: true })
+      .then(onComplete)
+  }, [cards, onComplete, startedAt])
 
   const handleFlip = (id: number) => {
     if (lockRef.current) return
@@ -55,12 +64,6 @@ export default function MemoryCardsActivity({
         )
         setCards(matched)
         lockRef.current = false
-        if (matched.every((c) => c.matched)) {
-          const duration = Math.round((Date.now() - startRef.current) / 1000)
-          logActivity({ activity: 'memory-cards', duration_seconds: duration, completed: true }).then(
-            onComplete,
-          )
-        }
       } else {
         setTimeout(() => {
           setCards((prev) =>

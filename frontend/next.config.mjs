@@ -1,4 +1,8 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {};
+import { fileURLToPath } from 'node:url'
 
-export default nextConfig;
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  turbopack: { root: fileURLToPath(new URL('.', import.meta.url)) },
+}
+
+export default nextConfig
