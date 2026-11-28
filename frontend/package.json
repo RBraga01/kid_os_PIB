@@ -19,7 +19,7 @@
     "next": "16.4.6",
     "react": "^19",
     "react-dom": "^19",
-    "xstate": "^5.31.1",
+    "xstate": "^5.33.4",
     "zustand": "^5.0.13"
   },
   "devDependencies": {
