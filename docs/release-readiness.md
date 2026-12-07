@@ -1,20 +1,39 @@
 # Public release readiness
 
-**HOLD.** The repository is private. Visibility requires a separate decision from the maintainer after release review.
+**Source publication approved as a development preview.** On 7 December 2026 the maintainer requested public visibility after resolving open pull requests and removing their branches. Complete the release candidate checks and repository cleanup before changing visibility. Physical Raspberry Pi validation remains pending.
 
 | Gate | Evidence or remaining work |
 | --- | --- |
-| Source history and secrets | Gitleaks and a targeted personal-data review covered the history reachable from local branches, tags and the remote branch and pull request heads on 18 November 2026. No credential or household record was identified. The scan included filenames, text blobs, commit email domains and the three binary images. Repeat it for the release candidate. |
+| Source history and secrets | The 7 December 2026 targeted review covered 73 commits, 56 distinct trees and 242 distinct blobs across `main` and all 33 pull request histories; there were no tags. It inspected the 116 current files and historical text variants, filenames and commit metadata. No credential or household record was identified. Existing public Git authorship metadata remains in the history. This was a targeted review; the earlier Gitleaks run remains the 18 November evidence. |
 | Media | The maintainer owns both prototype photos, reserves all rights and authorises their use in the project documentation. The JPEGs retain JFIF and a colour profile. The PNG contains only image chunks. Visual review found no person, personal label or address. A workshop background and a corner of another screen are visible in both photos. |
 | Audio and authentication | Custom audio is outside static assets and requires a parent session. Automated checks cover the legacy directory guard, PIN change, recovery and expiration. A desktop Chromium smoke test confirmed the parent gesture, PIN entry and authenticated preview with a synthetic WAV. The same endpoint returned 401 without a parent session. |
 | Kiosk logging | Automated tests cover identifier, duration, body-size, rate and storage limits. The desktop smoke test cleared a synthetic usage record through the parent panel and verified that the screen-time total returned to zero. |
-| Dependencies | Both the full and production npm audits reported zero vulnerabilities after GitHub withdrew the `picomatch` advisory on 18 November 2026. See the dependency review below. |
+| Dependencies | The 7 December candidate updates `minimatch` to 11.0.10 and `cross-spawn` to 7.1.2, addressing the findings in the latest scheduled audit. Required Frontend CI now runs the full npm audit, including development dependencies, before tests, lint and build. Require a passing candidate run before merge. See the maintenance decisions below. |
 | Licence and attribution | The maintainer selected [GPL-3.0-only](../LICENSE) for the project-owned source code. The original MIT notice from `e7417c49`, third-party licences and the separate photograph rights are recorded in the [copyright and licence notices](../THIRD_PARTY_NOTICES.md). |
-| CI and device | The hardening merge `f9cd883` passed Backend and Frontend CI. Keep both checks required on the release candidate. The SD test bundle is ready. Native Raspberry Pi execution, physical touch and audible playback are pending. |
+| CI and device | `main` requires passing Backend and Frontend checks on an up-to-date pull request, including for administrators. Keep these protections for the combined maintenance candidate. The SD test bundle is ready. Native Raspberry Pi execution, physical touch and audible playback are pending. |
 | GitHub | `main` requires a pull request and both CI checks. Force pushes and deletion are blocked. Dependabot alerts and security updates are enabled. Enable and verify private vulnerability reporting when GitHub makes it available for the repository. |
-| Final review | The maintainer reviews the final history, media, licensing and device evidence before authorizing any visibility change. |
+| Final review | Publication was authorised by the maintainer on 7 December 2026. Resolve the reviewed dependency proposals, verify the combined candidate, retain only `main` and confirm public visibility. The README continues to identify a development preview. |
 
-## Dependency review
+## Dependency maintenance decisions — 7 December 2026
+
+The compatible updates are integrated together so the required checks cover the complete dependency set.
+
+| Pull request | Decision and reason |
+| --- | --- |
+| [#26](https://github.com/RBraga01/kid_os_PIB/pull/26) | Integrate `@testing-library/user-event` 14.6.13; targeted patch update with passing checks. |
+| [#27](https://github.com/RBraga01/kid_os_PIB/pull/27) | Integrate `httpx` 0.29.0; the existing backend tests pass with the supported Python runtime. |
+| [#28](https://github.com/RBraga01/kid_os_PIB/pull/28) | Integrate `uvicorn` 0.55.0; compatible with the documented Python 3.14 setup and passing checks. |
+| [#29](https://github.com/RBraga01/kid_os_PIB/pull/29) | Defer TypeScript 7: the current typescript-eslint toolchain rejects it during lint. |
+| [#30](https://github.com/RBraga01/kid_os_PIB/pull/30) | Defer Node 26 type declarations: the documented and CI-tested runtime is Node 24 LTS. |
+| [#31](https://github.com/RBraga01/kid_os_PIB/pull/31) | Defer ESLint 10: installation overrides the unsupported peer ranges of the import, JSX accessibility and React plugins. Retain ESLint 9. |
+| [#32](https://github.com/RBraga01/kid_os_PIB/pull/32) | Defer Tailwind 4: a coordinated PostCSS/CSS migration is required; the version-only change fails the layout test. |
+| [#33](https://github.com/RBraga01/kid_os_PIB/pull/33) | Integrate `minimatch` 11.0.10; targeted security update with passing checks. |
+
+The additional `cross-spawn` 7.1.2 lockfile update satisfies ESLint's existing `^7.0.6` range. Its tarball integrity and dependency metadata match the [maintainer's lockfile](https://github.com/moxystudio/node-cross-spawn/blob/767569ce22b7fae6b08b018990e2219a7ecb95ea/package-lock.json). See the [security advisory](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-w3gc-668g-rf8f) and [7.1.2 release](https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.2).
+
+Automatic deletion of merged head branches was enabled for repository housekeeping. Dependabot and security alerts remain active; future updates still require review.
+
+## Dependency review — 18 November 2026
 
 GitHub withdrew [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) on 18 November 2026. The advisory had listed versions through 4.0.7. The lockfile resolves 2.3.2 through Tailwind's `chokidar` (`anymatch`, `readdirp`) and `micromatch`, and 4.0.7 through Vitest, Vite and Vitest's `tinyglobby`/`fdir` chain. These paths consume project and test file globs. The production dependency tree contains no `picomatch`, and app input does not supply those globs.
 
