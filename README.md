@@ -19,6 +19,25 @@ Kid OS PIB is an experimental character for short, supervised play with young ch
 
 The app works without an account, telemetry or an internet connection after setup. Audio is optional. The interface is in European Portuguese today. English is the next planned language option. [Roadmap](ROADMAP.md).
 
+### Explore the interface
+
+Tap the character's forehead to choose an activity.
+
+![Activity picker with the five games: Cores, Animais, Bolhas, Memória and Contar](docs/media/screenshots/activity-picker.jpg)
+
+| Colours | Animals |
+| --- | --- |
+| ![Colours game showing a colour to identify and four answer choices](docs/media/screenshots/colours.jpg) | ![Animals game showing an animal to identify and four answer choices](docs/media/screenshots/animals.jpg) |
+| Match the colour to its name. | Recognise the pictured animal. |
+| **Bubbles** | **Memory** |
+| ![Bubbles game with coloured touch targets and a progress counter](docs/media/screenshots/bubble-pop.jpg) | ![Memory game with animal cards to match in pairs](docs/media/screenshots/memory-cards.jpg) |
+| Tap to pop ten bubbles. | Turn cards over and find the pairs. |
+| **Counting** | **Parent panel** |
+| ![Counting game with blue dots and answers from one to five](docs/media/screenshots/counting.jpg) | ![Parent panel with local usage totals, voice settings and PIN controls](docs/media/screenshots/parent-dashboard.jpg) |
+| Count the dots and choose the number. | View local usage, adjust playback and manage parent access. |
+
+Captured from the application's UI in a desktop browser at 1024 × 600. The parent panel uses demonstration data.
+
 ## Quick start
 
 Use Node.js 24 LTS and Python 3.14. In Raspberry Pi OS or another POSIX shell, start the local API:
