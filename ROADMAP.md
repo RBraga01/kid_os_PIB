@@ -23,5 +23,7 @@ The browser flow and automated tests have been verified. Audio playback, touch r
 
 - Improve installation and kiosk startup on the physical prototype, based on what the device checks reveal.
 - Explore short stories or simple family routines when they give families something useful to do together away from the screen.
+- Add motors to the two neck axes so PIB can move its head while reacting and playing. A few simple movements would give the character more expression and make it feel a little more alive.
+- Add a camera so PIB can recognise objects shown to it. This could let it respond when a child brings something it asked for, opening up more ways to play, learn and explore with real objects.
 
 Future additions should preserve short sessions, adult supervision, local data and no rewards for spending more time on the device.
