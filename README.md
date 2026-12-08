@@ -40,12 +40,12 @@ Captured from the application's UI in a desktop browser at 1024 × 600. The pare
 
 ## Quick start
 
-Use Node.js 24 LTS and Python 3.14. In Raspberry Pi OS or another POSIX shell, start the local API:
+Use Node.js 26 LTS and Python 3.15. In Raspberry Pi OS or another POSIX shell, start the local API:
 
 ```bash
 git clone https://github.com/RBraga01/kid_os_PIB.git
 cd kid_os_PIB/backend
-python3.14 -m venv .venv
+python3.15 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python manage.py set-pin

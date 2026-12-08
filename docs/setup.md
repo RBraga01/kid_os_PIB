@@ -1,6 +1,6 @@
 # Setup
 
-Use Raspberry Pi OS 64-bit with Chromium for kiosk operation. You can use the same app on a desktop for development. Install Node.js 24 LTS and Python 3.14.
+Use Raspberry Pi OS 64-bit with an up-to-date Chromium for kiosk operation. Tailwind 4 needs Chromium 111 or newer. You can use the same app on a desktop for development. Install Node.js 26 LTS and Python 3.15.
 
 ## Backend
 
@@ -8,7 +8,7 @@ From the repository root on Linux:
 
 ```bash
 cd backend
-python3.14 -m venv .venv
+python3.15 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python manage.py set-pin
@@ -19,7 +19,7 @@ In Windows PowerShell:
 
 ```powershell
 Set-Location backend
-py -3.14 -m venv .venv
+py -3.15 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe manage.py set-pin
 .\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8100 --no-access-log
