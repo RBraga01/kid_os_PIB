@@ -170,7 +170,7 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
                               type="text"
                               value={editing.text}
                               onChange={(e) => setEditing({ ...editing, text: e.target.value })}
-                              className="bg-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-amber-400"
+                              className="bg-white/10 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-1 focus:ring-amber-400"
                               autoFocus
                             />
                             <div className="flex gap-2">
@@ -238,7 +238,7 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
                         value={adding.text}
                         onChange={(e) => setAdding(a => a && { ...a, text: e.target.value, status: 'idle' })}
                         onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
-                        className="bg-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-amber-400 placeholder:text-white/20"
+                        className="bg-white/10 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-1 focus:ring-amber-400 placeholder:text-white/20"
                         autoFocus
                       />
                       <div className="flex gap-2">

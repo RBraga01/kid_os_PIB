@@ -8,11 +8,27 @@
 | Media | The maintainer owns both prototype photos, reserves all rights and authorises their use in the project documentation. The JPEGs retain JFIF and a colour profile. The PNG contains only image chunks. Visual review found no person, personal label or address. A workshop background and a corner of another screen are visible in both photos. |
 | Audio and authentication | Custom audio is outside static assets and requires a parent session. Automated checks cover the legacy directory guard, PIN change, recovery and expiration. A desktop Chromium smoke test confirmed the parent gesture, PIN entry and authenticated preview with a synthetic WAV. The same endpoint returned 401 without a parent session. |
 | Kiosk logging | Automated tests cover identifier, duration, body-size, rate and storage limits. The desktop smoke test cleared a synthetic usage record through the parent panel and verified that the screen-time total returned to zero. |
-| Dependencies | The 7 December candidate updates `minimatch` to 11.0.10 and `cross-spawn` to 7.1.2, addressing the findings in the latest scheduled audit. Required Frontend CI now runs the full npm audit, including development dependencies, before tests, lint and build. Require a passing candidate run before merge. See the maintenance decisions below. |
+| Dependencies | The 8 December maintenance update brings the frontend, backend and runtimes up to date, with the ESLint compatibility exception described below. Both required CI jobs audit dependencies. The weekly audit now covers both components. |
 | Licence and attribution | The maintainer selected [GPL-3.0-only](../LICENSE) for the project-owned source code. The original MIT notice from `e7417c49`, third-party licences and the separate photograph rights are recorded in the [copyright and licence notices](../THIRD_PARTY_NOTICES.md). |
 | CI and device | `main` requires passing Backend and Frontend checks on an up-to-date pull request, including for administrators. Keep these protections for the combined maintenance candidate. The SD test bundle is ready. Native Raspberry Pi execution, physical touch and audible playback are pending. |
 | GitHub | `main` requires a pull request and both CI checks. Force pushes and deletion are blocked. Dependabot alerts and security updates are enabled. Enable and verify private vulnerability reporting when GitHub makes it available for the repository. |
 | Final review | Publication was authorised by the maintainer on 7 December 2026. Resolve the reviewed dependency proposals, verify the combined candidate, retain only `main` and confirm public visibility. The README continues to identify a development preview. |
+
+## Dependency maintenance — 8 December 2026
+
+Updated Next.js to 16.5.1, React to 19.3.1, Tailwind to 4.3.5, the native TypeScript compiler to 7.0.2, FastAPI to 0.165.2 and Uvicorn to 0.56.0. The remaining direct dependencies were checked against their latest stable releases. Node.js 26 LTS and Python 3.15 are now used by CI and the setup instructions.
+
+Tailwind's PostCSS plugin and CSS configuration were migrated together. The existing colours and focus styles are preserved. Use an up-to-date Chromium; Tailwind 4 requires Chromium 111 or newer.
+
+TypeScript 7 checks the project through `npm run typecheck`, which also runs before every production build. Next.js and the lint plugins still need the TypeScript 6 JavaScript API, so the `typescript` package name points to [Microsoft's `@typescript/typescript6` compatibility package](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/). The native compiler is installed as `typescript-native` and called by its explicit path. Next.js also performs its own type check; neither check is disabled.
+
+ESLint 9.39.5 is the only direct dependency below the latest major release. ESLint 10.16.0 is available, but the React, JSX accessibility and import plugins used by the latest Next.js lint configuration still declare support only through ESLint 9. ESLint 9 has reached end of life, so this exception needs revisiting when those plugins support ESLint 10. Dependabot temporarily skips routine ESLint major updates to avoid repeatedly proposing the incompatible change. Remove that rule when the plugins support ESLint 10. The rule uses only `update-types`, which [Dependabot skips for security updates](https://github.com/dependabot/dependabot-core/blob/main/common/lib/dependabot/config/ignore_condition.rb). No peer-dependency checks or lint rules were disabled.
+
+Dependabot now groups routine updates monthly for the frontend, backend and GitHub Actions, with at most one routine PR open per component. Security updates have separate groups and remain active. The weekly full dependency audit remains in place and now also checks the backend using `pip-audit`. The backend auditor has its own pinned requirements file, which Dependabot also tracks.
+
+Local verification passed 106 frontend tests, lint, both TypeScript checks and the production build. The backend passed all 57 tests on Python 3.14.10 and 3.15.2, dependency consistency checks and a real loopback server smoke test. Both full dependency audits reported zero known vulnerabilities. Compatible Python 3.15 wheels are available for the 64-bit Raspberry Pi dependencies; running this revision on the physical Pi remains pending.
+
+The authenticated GitHub Dependabot page showed zero open alerts on 8 December. Alert #2 for `minimatch` was already marked fixed on 7 December. The earlier failed weekly audit predates that fix.
 
 ## Dependency maintenance decisions — 7 December 2026
 

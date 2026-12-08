@@ -208,7 +208,7 @@ export default function ParentDashboard({ onClose }: Props) {
             placeholder="PIN atual"
             value={currentPin}
             onChange={(e) => { setCurrentPin(e.target.value.replace(/\D/g, '')); setPinStatus('idle') }}
-            className="min-w-0 flex-1 bg-white/10 rounded-xl px-3 py-2 text-center text-xl tracking-widest placeholder:text-white/20 focus:outline-none"
+            className="min-w-0 flex-1 bg-white/10 rounded-xl px-3 py-2 text-center text-xl tracking-widest placeholder:text-white/20 focus:outline-hidden"
           />
           <input
             type="password"
@@ -219,7 +219,7 @@ export default function ParentDashboard({ onClose }: Props) {
             placeholder="Novo PIN"
             value={newPin}
             onChange={(e) => { setNewPin(e.target.value.replace(/\D/g, '')); setPinStatus('idle') }}
-            className="min-w-0 flex-1 bg-white/10 rounded-xl px-3 py-2 text-center text-xl tracking-widest placeholder:text-white/20 focus:outline-none"
+            className="min-w-0 flex-1 bg-white/10 rounded-xl px-3 py-2 text-center text-xl tracking-widest placeholder:text-white/20 focus:outline-hidden"
           />
           <input
             type="password"
@@ -230,7 +230,7 @@ export default function ParentDashboard({ onClose }: Props) {
             placeholder="Confirmar"
             value={confirmPin}
             onChange={(e) => { setConfirmPin(e.target.value.replace(/\D/g, '')); setPinStatus('idle') }}
-            className="min-w-0 flex-1 bg-white/10 rounded-xl px-3 py-2 text-center text-xl tracking-widest placeholder:text-white/20 focus:outline-none"
+            className="min-w-0 flex-1 bg-white/10 rounded-xl px-3 py-2 text-center text-xl tracking-widest placeholder:text-white/20 focus:outline-hidden"
           />
           <button
             onClick={handleChangePin}
