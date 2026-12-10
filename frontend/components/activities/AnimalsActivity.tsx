@@ -1,5 +1,7 @@
 'use client'
 
+import { useCopy, useLanguage } from '@/store/useLanguage'
+
 import { useState, useEffect } from 'react'
 import { ANIMALS, shuffle, type Animal } from '@/lib/activityData'
 import { useAudio } from '@/hooks/useAudio'
@@ -19,6 +21,8 @@ function pickRound(): { target: Animal; options: Animal[] } {
 }
 
 export default function AnimalsActivity({ onComplete, onBack }: Props) {
+  const copy = useCopy()
+  const language = useLanguage((state) => state.language)
   const [round, setRound] = useState(() => pickRound())
   const [correct, setCorrect] = useState(0)
   const [feedback, setFeedback] = useState<'right' | 'wrong' | null>(null)
@@ -58,7 +62,7 @@ export default function AnimalsActivity({ onComplete, onBack }: Props) {
         onClick={onBack}
         className="absolute top-4 left-4 text-stone-400 text-sm hover:text-stone-700"
       >
-        ← Voltar
+        ← {copy.back}
       </button>
       <p className="text-stone-500 text-sm">{correct}/5</p>
       <div
@@ -68,13 +72,13 @@ export default function AnimalsActivity({ onComplete, onBack }: Props) {
       >
         {round.target.emoji}
       </div>
-      <p className="text-stone-900 text-2xl font-bold">Que animal é este?</p>
+      <p className="text-stone-900 text-2xl font-bold">{copy.animalQuestion}</p>
       <button
         onClick={() => play(round.target.audioFile)}
         data-testid="replay-audio"
         className="text-stone-500 text-sm underline"
       >
-        Ouvir novamente
+        {copy.listenAgain}
       </button>
       <div className="grid grid-cols-2 gap-4 w-full max-w-sm">
         {round.options.map((animal) => (
@@ -92,7 +96,7 @@ export default function AnimalsActivity({ onComplete, onBack }: Props) {
                   : 'bg-black/10 hover:bg-black/20',
             ].join(' ')}
           >
-            {animal.name}
+            {language === 'en' ? animal.englishName : animal.name}
           </button>
         ))}
       </div>

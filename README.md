@@ -3,7 +3,7 @@
 **An offline play companion for a Raspberry Pi touchscreen.**
 
 [![CI](https://github.com/RBraga01/kid_os_PIB/actions/workflows/ci.yml/badge.svg)](https://github.com/RBraga01/kid_os_PIB/actions/workflows/ci.yml)
-[![Interface: pt-PT](https://img.shields.io/badge/interface-pt--PT-525fb8)](#what-you-can-try)
+[![Interface: pt-PT and English](https://img.shields.io/badge/interface-pt--PT%20%2F%20English-525fb8)](#what-you-can-try)
 
 ![The physical Kid OS PIB prototype with its character awake on the touchscreen](docs/media/pib-awake.jpg)
 
@@ -17,7 +17,7 @@ Kid OS PIB is an experimental character for short, supervised play with young ch
 | Play colours, animals, bubbles, memory or counting | Change the PIN and adjust audio playback |
 | Get a suggestion for offline play after a game | Clear usage history and preview custom phrases rendered with Piper |
 
-The app works without an account, telemetry or an internet connection after setup. Audio is optional. The interface is in European Portuguese today. English is the next planned language option. [Roadmap](ROADMAP.md).
+The app works without an account, telemetry or an internet connection after setup. The interface defaults to European Portuguese. Choose English under **Idioma** in the parent panel. The kiosk remembers the choice, and audio is optional in both languages. [Roadmap](ROADMAP.md).
 
 ### Explore the interface
 

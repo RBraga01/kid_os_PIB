@@ -1,8 +1,23 @@
 import { useCallback } from 'react'
 import { useVoiceSettings } from '@/store/useVoiceSettings'
+import { useLanguage } from '@/store/useLanguage'
+import { localizeAudio } from '@/lib/audioFiles'
 
 // One shared audio element across all components — new play() always cancels previous
 let _shared: HTMLAudioElement | null = null
+
+function stopPlayback() {
+  const audio = _shared
+  _shared = null
+  if (audio) {
+    audio.pause()
+    audio.currentTime = 0
+  }
+}
+
+useLanguage.subscribe((state, previous) => {
+  if (state.language !== previous.language) stopPlayback()
+})
 
 interface AudioHook {
   play: (src: string, onEnded?: () => void) => (() => void) | undefined
@@ -18,10 +33,7 @@ function playViaBrowser(
     onEnded?.()
     return
   }
-  if (_shared) {
-    _shared.pause()
-    _shared.currentTime = 0
-  }
+  stopPlayback()
   const audio = new Audio(src)
   audio.volume = volume
   audio.playbackRate = rate
@@ -39,8 +51,7 @@ function playViaBrowser(
   audio.play()?.catch(finish)
   return () => {
     if (_shared !== audio) return
-    _shared = null
-    audio.pause()
+    stopPlayback()
   }
 }
 
@@ -52,7 +63,7 @@ export function useAudio(): AudioHook {
     (src: string, onEnded?: () => void) => {
       if (typeof window === 'undefined') return
 
-      return playViaBrowser(src, volume, rate, onEnded)
+      return playViaBrowser(localizeAudio(src, useLanguage.getState().language), volume, rate, onEnded)
     },
     [volume, rate],
   )

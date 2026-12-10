@@ -1,5 +1,7 @@
 'use client'
 
+import { useCopy } from '@/store/useLanguage'
+
 import { useEffect, useState, useRef } from 'react'
 import { logActivity } from '@/lib/api'
 
@@ -61,6 +63,7 @@ export default function BubblePopActivity({
   onBack: () => void
 }) {
   const nextIdRef = useRef(INITIAL_BUBBLE_COUNT)
+  const copy = useCopy()
   const [bubbles, setBubbles] = useState<Bubble[]>(() =>
     Array.from({ length: INITIAL_BUBBLE_COUNT }, (_, i) => makeBubble(i)),
   )
@@ -99,7 +102,7 @@ export default function BubblePopActivity({
         onClick={onBack}
         className="absolute top-4 left-4 text-stone-500 text-sm hover:text-stone-800 z-10"
       >
-        ← Voltar
+        ← {copy.back}
       </button>
       <p
         className="absolute top-4 right-4 text-stone-600 text-sm z-10"
@@ -123,7 +126,7 @@ export default function BubblePopActivity({
               transform: 'translate(-50%, -50%)',
               backgroundColor: bubble.colour,
             }}
-            aria-label="Rebenta a bolha"
+            aria-label={copy.popBubble}
           />
         ))}
     </div>

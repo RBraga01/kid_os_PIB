@@ -1,13 +1,16 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 import { useAudio } from '@/hooks/useAudio'
+import { useLanguage } from '@/store/useLanguage'
 
 describe('useAudio', () => {
   let mockPlay: ReturnType<typeof vi.fn>
   let mockPause: ReturnType<typeof vi.fn>
   let AudioConstructor: typeof Audio
+  let sources: string[]
 
   beforeEach(() => {
+    sources = []
     mockPlay = vi.fn().mockResolvedValue(undefined)
     mockPause = vi.fn()
     AudioConstructor = window.Audio
@@ -21,6 +24,7 @@ describe('useAudio', () => {
       src = ''
 
       constructor(src: string) {
+        sources.push(src)
         this.src = src
         this.play = mockPlay
         this.pause = mockPause
@@ -31,6 +35,7 @@ describe('useAudio', () => {
   })
 
   afterEach(() => {
+    useLanguage.getState().setLanguage('pt-PT')
     window.Audio = AudioConstructor
   })
 
@@ -46,6 +51,18 @@ describe('useAudio', () => {
     const { result } = renderHook(() => useAudio())
     act(() => result.current.play('/audio/boop_0.wav', onEnded))
     await vi.waitFor(() => expect(onEnded).toHaveBeenCalledTimes(1))
+  })
+
+  it('stops Portuguese playback on a language change and never falls back to it', async () => {
+    const { result } = renderHook(() => useAudio())
+    const next = vi.fn()
+    act(() => result.current.play('/generic-audio/boop_0.wav'))
+    act(() => useLanguage.getState().setLanguage('en'))
+    expect(mockPause).toHaveBeenCalled()
+    mockPlay.mockRejectedValueOnce(new Error('English clip unavailable'))
+    act(() => result.current.play('/generic-audio/ui_picker_cores.wav', next))
+    await vi.waitFor(() => expect(next).toHaveBeenCalledOnce())
+    expect(sources).toEqual(['/generic-audio/boop_0.wav', '/generic-audio/en/ui_picker_cores.wav'])
   })
 
   it('plays audio with the given src', async () => {

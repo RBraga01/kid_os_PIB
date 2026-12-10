@@ -1,7 +1,8 @@
 'use client'
 
-import { useCallback } from 'react'
+import { useCallback, useEffect } from 'react'
 import { useScreen } from '@/store/useScreen'
+import { useLanguage } from '@/store/useLanguage'
 import { useRealWorldPrompt } from '@/hooks/useRealWorldPrompt'
 import FaceScreen from '@/components/face/FaceScreen'
 import ActivityPicker from '@/components/activities/ActivityPicker'
@@ -17,13 +18,18 @@ import PromptOverlay from '@/components/prompts/PromptOverlay'
 export default function Home() {
   const screen = useScreen((s) => s.screen)
   const setScreen = useScreen((s) => s.setScreen)
-  const { prompt, showPrompt, accept, dismiss } = useRealWorldPrompt()
+  const restored = useLanguage((state) => state.restored)
+  const { prompt, promptId, showPrompt, accept, dismiss } = useRealWorldPrompt()
   const goFace = useCallback(() => setScreen('face'), [setScreen])
+
+  useEffect(() => { useLanguage.getState().restoreLanguage() }, [])
 
   const onActivityComplete = useCallback(() => {
     showPrompt()
     setScreen('face')
   }, [showPrompt, setScreen])
+
+  if (!restored) return null
 
   return (
     <div className="relative w-full h-screen overflow-hidden">
@@ -44,8 +50,8 @@ export default function Home() {
       )}
       {screen === 'parent-dashboard' && <ParentDashboard onClose={goFace} />}
 
-      {prompt && (
-        <PromptOverlay prompt={prompt} onAccept={accept} onDismiss={dismiss} />
+      {prompt !== null && promptId !== null && (
+        <PromptOverlay prompt={prompt} promptId={promptId} onAccept={accept} onDismiss={dismiss} />
       )}
     </div>
   )

@@ -70,3 +70,11 @@ Use a clean clone, a fresh database and synthetic content on Raspberry Pi OS. Re
 1. Start both loopback services and open Chromium in kiosk mode. Check wake, touch zones, one activity and the parent gesture on the physical screen.
 2. Generate the generic clips and verify that they play. Configure Piper and preview a synthetic custom phrase in the parent panel.
 3. Recover the PIN from a second device terminal while the panel is open. Verify that the old session loses API access. Unlock with the new PIN and clear the synthetic activity history.
+4. Choose English in the parent panel and restart the kiosk with the same browser profile. Complete an activity, listen to the voice and its offline-play suggestion, and check that all spoken kiosk clips are English. Repeat in European Portuguese, then repeat both flows in a clean test installation without the optional clips.
+
+## English language verification — 10 December 2026
+
+- Desktop Chromium opened in European Portuguese on a fresh profile and retained English after the browser was closed and reopened. The parent panel and document language followed the setting.
+- All five games reached an offline-play suggestion in each language with external browser requests blocked. The English run requested 40 English WAVs and recorded 38 playback starts. It requested and played zero Portuguese WAVs. Both local Piper runs generated 51 valid clips for their respective language.
+- All five games also reached the prompt in both languages with WAV requests blocked. No voice clip started and the English run made no requests for Portuguese clips.
+- The desktop checks do not verify physical touchscreen or speaker behaviour. The bilingual Raspberry Pi checks are pending.

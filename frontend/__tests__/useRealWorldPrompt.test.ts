@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 import { useRealWorldPrompt } from '@/hooks/useRealWorldPrompt'
+import { useLanguage } from '@/store/useLanguage'
+import { getPromptText } from '@/lib/realWorldPrompts'
 
 vi.mock('@/lib/api', () => ({
   logPrompt: vi.fn().mockResolvedValue(undefined),
@@ -8,7 +10,10 @@ vi.mock('@/lib/api', () => ({
 
 describe('useRealWorldPrompt', () => {
   beforeEach(() => { vi.useFakeTimers() })
-  afterEach(() => { vi.useRealTimers() })
+  afterEach(() => {
+    useLanguage.getState().setLanguage('pt-PT')
+    vi.useRealTimers()
+  })
 
   it('starts with no active prompt', () => {
     const { result } = renderHook(() => useRealWorldPrompt())
@@ -27,8 +32,20 @@ describe('useRealWorldPrompt', () => {
     act(() => result.current.showPrompt())
     const { logPrompt } = await import('@/lib/api')
     await act(async () => result.current.accept())
-    expect(logPrompt).toHaveBeenCalledWith(expect.any(String), true)
+    expect(logPrompt).toHaveBeenCalledWith(expect.any(Number), true)
     expect(result.current.prompt).toBeNull()
+  })
+
+  it('translates an active offline suggestion and logs its original ID', async () => {
+    const { result } = renderHook(() => useRealWorldPrompt())
+    act(() => result.current.showPrompt())
+    const id = result.current.promptId!
+    expect(result.current.prompt).toBe(getPromptText(id, 'pt-PT'))
+    act(() => useLanguage.getState().setLanguage('en'))
+    expect(result.current.prompt).toBe(getPromptText(id, 'en'))
+    const { logPrompt } = await import('@/lib/api')
+    await act(async () => result.current.accept())
+    expect(logPrompt).toHaveBeenLastCalledWith(id, true)
   })
 
   it('dismiss logs and clears the prompt', async () => {
@@ -36,7 +53,7 @@ describe('useRealWorldPrompt', () => {
     act(() => result.current.showPrompt())
     const { logPrompt } = await import('@/lib/api')
     await act(async () => result.current.dismiss())
-    expect(logPrompt).toHaveBeenCalledWith(expect.any(String), false)
+    expect(logPrompt).toHaveBeenCalledWith(expect.any(Number), false)
     expect(result.current.prompt).toBeNull()
   })
 

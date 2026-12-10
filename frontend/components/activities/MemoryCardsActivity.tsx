@@ -1,5 +1,7 @@
 'use client'
 
+import { useCopy } from '@/store/useLanguage'
+
 import { useState, useRef, useEffect } from 'react'
 import { MEMORY_EMOJIS, shuffle } from '@/lib/activityData'
 import { logActivity } from '@/lib/api'
@@ -25,6 +27,7 @@ export default function MemoryCardsActivity({
   onComplete: () => void
   onBack: () => void
 }) {
+  const copy = useCopy()
   const [cards, setCards] = useState<Card[]>(makeCards)
   const flippedIds = useRef<number[]>([])
   const lockRef = useRef(false)
@@ -81,9 +84,9 @@ export default function MemoryCardsActivity({
         onClick={onBack}
         className="absolute top-4 left-4 text-stone-400 text-sm hover:text-stone-700"
       >
-        ← Voltar
+        ← {copy.back}
       </button>
-      <p className="text-stone-900 text-2xl font-bold">Encontra os pares!</p>
+      <p className="text-stone-900 text-2xl font-bold">{copy.pairsQuestion}</p>
       <div className="grid grid-cols-4 gap-4">
         {cards.map((card) => (
           <button
