@@ -1,30 +1,32 @@
 export interface Colour {
   name: string
+  englishName: string
   hex: string
 }
 
 export const COLOURS: readonly Colour[] = [
-  { name: 'Vermelho', hex: '#ef4444' },
-  { name: 'Azul', hex: '#3b82f6' },
-  { name: 'Verde', hex: '#22c55e' },
-  { name: 'Amarelo', hex: '#eab308' },
-  { name: 'Laranja', hex: '#f97316' },
-  { name: 'Roxo', hex: '#a855f7' },
+  { name: 'Vermelho', englishName: 'Red', hex: '#ef4444' },
+  { name: 'Azul', englishName: 'Blue', hex: '#3b82f6' },
+  { name: 'Verde', englishName: 'Green', hex: '#22c55e' },
+  { name: 'Amarelo', englishName: 'Yellow', hex: '#eab308' },
+  { name: 'Laranja', englishName: 'Orange', hex: '#f97316' },
+  { name: 'Roxo', englishName: 'Purple', hex: '#a855f7' },
 ]
 
 export interface Animal {
   name: string
+  englishName: string
   emoji: string
   audioFile: string
 }
 
 export const ANIMALS: readonly Animal[] = [
-  { name: 'Cão', emoji: '🐕', audioFile: '/generic-audio/animal_cao.wav' },
-  { name: 'Gato', emoji: '🐱', audioFile: '/generic-audio/animal_gato.wav' },
-  { name: 'Pato', emoji: '🦆', audioFile: '/generic-audio/animal_pato.wav' },
-  { name: 'Vaca', emoji: '🐄', audioFile: '/generic-audio/animal_vaca.wav' },
-  { name: 'Porco', emoji: '🐷', audioFile: '/generic-audio/animal_porco.wav' },
-  { name: 'Peixe', emoji: '🐟', audioFile: '/generic-audio/animal_peixe.wav' },
+  { name: 'Cão', englishName: 'Dog', emoji: '🐕', audioFile: '/generic-audio/animal_cao.wav' },
+  { name: 'Gato', englishName: 'Cat', emoji: '🐱', audioFile: '/generic-audio/animal_gato.wav' },
+  { name: 'Pato', englishName: 'Duck', emoji: '🦆', audioFile: '/generic-audio/animal_pato.wav' },
+  { name: 'Vaca', englishName: 'Cow', emoji: '🐄', audioFile: '/generic-audio/animal_vaca.wav' },
+  { name: 'Porco', englishName: 'Pig', emoji: '🐷', audioFile: '/generic-audio/animal_porco.wav' },
+  { name: 'Peixe', englishName: 'Fish', emoji: '🐟', audioFile: '/generic-audio/animal_peixe.wav' },
 ]
 
 export const MEMORY_EMOJIS = ['🐕', '🐱', '🦆', '🐄'] as const

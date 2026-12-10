@@ -26,13 +26,6 @@ export function pickerAudio(screen: string): string | undefined {
   return PICKER_AUDIO[screen]
 }
 
-export const PROMPT_AUDIO_MAP: Readonly<Record<string, string>> = {
-  'Vai buscar algo azul que encontres em casa!':         '/generic-audio/prompt_0.wav',
-  'Vamos desenhar juntos! Pega numa folha e num lápis!': '/generic-audio/prompt_1.wav',
-  'Consegues encontrar algo redondo pela casa?':         '/generic-audio/prompt_2.wav',
-  'Vai ver o que está fora da janela!':                  '/generic-audio/prompt_3.wav',
-  'Podes ir saltar cinco vezes?':                        '/generic-audio/prompt_4.wav',
-  'Vai abraçar alguém da família!':                      '/generic-audio/prompt_5.wav',
-  'Consegues encontrar um livro preferido?':             '/generic-audio/prompt_6.wav',
-  'Vamos construir algo com blocos ou caixas!':          '/generic-audio/prompt_7.wav',
+export function promptAudio(id: number): string {
+  return `/generic-audio/prompt_${id}.wav`
 }

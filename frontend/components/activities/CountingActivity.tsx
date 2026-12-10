@@ -1,5 +1,7 @@
 'use client'
 
+import { useCopy } from '@/store/useLanguage'
+
 import { useState, useRef, useEffect } from 'react'
 import { logActivity } from '@/lib/api'
 import { useAudio } from '@/hooks/useAudio'
@@ -15,6 +17,7 @@ function randomCount(): number {
 }
 
 export default function CountingActivity({ onComplete, onBack }: Props) {
+  const copy = useCopy()
   const [count, setCount] = useState(randomCount)
   const [correct, setCorrect] = useState(0)
   const [feedback, setFeedback] = useState<'right' | 'wrong' | null>(null)
@@ -56,7 +59,7 @@ export default function CountingActivity({ onComplete, onBack }: Props) {
         onClick={onBack}
         className="absolute top-4 left-4 text-stone-400 text-sm hover:text-stone-700"
       >
-        ← Voltar
+        ← {copy.back}
       </button>
       <p className="text-stone-500 text-sm">{correct}/5</p>
       <div
@@ -68,7 +71,7 @@ export default function CountingActivity({ onComplete, onBack }: Props) {
           <div key={i} className="w-16 h-16 rounded-full bg-blue-400" />
         ))}
       </div>
-      <p className="text-stone-900 text-2xl font-bold">Quantos são?</p>
+      <p className="text-stone-900 text-2xl font-bold">{copy.countQuestion}</p>
       <div className="flex gap-4">
         {[1, 2, 3, 4, 5].map((n) => (
           <button

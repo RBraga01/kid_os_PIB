@@ -1,5 +1,7 @@
 'use client'
 
+import { useCopy, useLanguage } from '@/store/useLanguage'
+
 import { useState, useEffect } from 'react'
 import { COLOURS, shuffle, type Colour } from '@/lib/activityData'
 import { logActivity } from '@/lib/api'
@@ -19,6 +21,8 @@ function pickRound(): { target: Colour; options: Colour[] } {
 }
 
 export default function ColoursActivity({ onComplete, onBack }: Props) {
+  const copy = useCopy()
+  const language = useLanguage((state) => state.language)
   const [round, setRound] = useState(() => pickRound())
   const [correct, setCorrect] = useState(0)
   const [feedback, setFeedback] = useState<'right' | 'wrong' | null>(null)
@@ -57,7 +61,7 @@ export default function ColoursActivity({ onComplete, onBack }: Props) {
         onClick={onBack}
         className="absolute top-4 left-4 text-stone-400 text-sm hover:text-stone-700"
       >
-        ← Voltar
+        ← {copy.back}
       </button>
       <p className="text-stone-500 text-sm">{correct}/5</p>
       <div
@@ -66,7 +70,7 @@ export default function ColoursActivity({ onComplete, onBack }: Props) {
         data-testid="colour-question"
         data-answer={round.target.name}
       />
-      <p className="text-stone-900 text-2xl font-bold">Que cor é esta?</p>
+      <p className="text-stone-900 text-2xl font-bold">{copy.colourQuestion}</p>
       <div className="grid grid-cols-2 gap-4 w-full max-w-sm">
         {round.options.map((colour) => (
           <button
@@ -84,7 +88,7 @@ export default function ColoursActivity({ onComplete, onBack }: Props) {
             ].join(' ')}
             style={{ borderLeft: `6px solid ${colour.hex}` }}
           >
-            {colour.name}
+            {language === 'en' ? colour.englishName : colour.name}
           </button>
         ))}
       </div>

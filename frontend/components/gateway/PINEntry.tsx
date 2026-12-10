@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { verifyPin } from '@/lib/api'
+import { useCopy } from '@/store/useLanguage'
 
 interface Props {
   onSuccess: () => void
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export default function PINEntry({ onSuccess, onCancel }: Props) {
+  const copy = useCopy()
   const [digits, setDigits] = useState('')
   const [error, setError] = useState(false)
   const busyRef = useRef(false)
@@ -75,7 +77,7 @@ export default function PINEntry({ onSuccess, onCancel }: Props) {
           onClick={() => { if (!busyRef.current) onCancel() }}
           className="w-[4.5rem] h-[4.5rem] rounded-full bg-white/5 text-white/40 text-sm"
         >
-          Sair
+          {copy.exit}
         </button>
         <button
           data-testid="digit-btn-0"
@@ -86,6 +88,7 @@ export default function PINEntry({ onSuccess, onCancel }: Props) {
         </button>
         <button
           data-testid="clear-btn"
+          aria-label={copy.clearDigit}
           onClick={handleClear}
           className="w-[4.5rem] h-[4.5rem] rounded-full bg-white/5 text-white/40 text-xl"
         >

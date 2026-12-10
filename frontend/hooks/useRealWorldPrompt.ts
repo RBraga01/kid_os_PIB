@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
-import { getRandomPrompt } from '@/lib/realWorldPrompts'
+import { getPromptText, getRandomPromptId } from '@/lib/realWorldPrompts'
 import { logPrompt } from '@/lib/api'
+import { useLanguage } from '@/store/useLanguage'
 
 interface Options {
   midSessionMs?: number
@@ -8,6 +9,7 @@ interface Options {
 
 interface RealWorldPromptHook {
   prompt: string | null
+  promptId: number | null
   showPrompt: () => void
   accept: () => Promise<void>
   dismiss: () => Promise<void>
@@ -15,35 +17,31 @@ interface RealWorldPromptHook {
 
 export function useRealWorldPrompt(options: Options = {}): RealWorldPromptHook {
   const { midSessionMs = 15 * 60 * 1000 } = options
-  const [prompt, setPrompt] = useState<string | null>(null)
-  const currentPromptRef = useRef<string | null>(null)
+  const language = useLanguage((state) => state.language)
+  const [promptId, setPromptId] = useState<number | null>(null)
+  const currentPromptRef = useRef<number | null>(null)
 
   const showPrompt = useCallback(() => {
-    const p = getRandomPrompt()
+    const p = getRandomPromptId()
     currentPromptRef.current = p
-    setPrompt(p)
+    setPromptId(p)
   }, [])
 
-  const accept = useCallback(async () => {
-    if (currentPromptRef.current) {
-      await logPrompt(currentPromptRef.current, true)
-      currentPromptRef.current = null
-      setPrompt(null)
-    }
+  const finish = useCallback(async (accepted: boolean) => {
+    const id = currentPromptRef.current
+    if (id === null) return
+    currentPromptRef.current = null
+    setPromptId(null)
+    await logPrompt(id, accepted)
   }, [])
-
-  const dismiss = useCallback(async () => {
-    if (currentPromptRef.current) {
-      await logPrompt(currentPromptRef.current, false)
-      currentPromptRef.current = null
-      setPrompt(null)
-    }
-  }, [])
+  const accept = useCallback(() => finish(true), [finish])
+  const dismiss = useCallback(() => finish(false), [finish])
 
   useEffect(() => {
     const timer = setInterval(showPrompt, midSessionMs)
     return () => clearInterval(timer)
   }, [midSessionMs, showPrompt])
 
-  return { prompt, showPrompt, accept, dismiss }
+  const prompt = promptId === null ? null : getPromptText(promptId, language)
+  return { prompt, promptId, showPrompt, accept, dismiss }
 }

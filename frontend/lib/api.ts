@@ -1,4 +1,3 @@
-import { ALL_PROMPTS } from './realWorldPrompts'
 
 const API_BASE = 'http://127.0.0.1:8100'
 let parentToken: string | null = null
@@ -93,9 +92,7 @@ export async function verifyPin(pin: string): Promise<boolean> {
   return openOrRenewSession('/settings/verify-pin', 'POST', { pin })
 }
 
-export async function logPrompt(prompt: string, accepted: boolean): Promise<void> {
-  const promptId = ALL_PROMPTS.indexOf(prompt)
-  if (promptId === -1) return
+export async function logPrompt(promptId: number, accepted: boolean): Promise<void> {
   try {
     await fetch(`${API_BASE}/prompts`, {
       method: 'POST',

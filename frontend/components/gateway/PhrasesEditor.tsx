@@ -3,27 +3,30 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { fetchPhrases, fetchPhraseAudio, createPhrase, updatePhrase, deletePhrase, type Phrase } from '@/lib/api'
 import { useAudio } from '@/hooks/useAudio'
+import { useCopy, useLanguage } from '@/store/useLanguage'
+import type { PhraseTrigger } from '@/lib/phrases'
 
 interface TriggerMeta {
-  key: string
-  label: string
+  key: PhraseTrigger
   emoji: string
 }
 
 const TRIGGERS: TriggerMeta[] = [
-  { key: 'boop',      label: 'Nariz',             emoji: '👃' },
-  { key: 'eye',       label: 'Olhos',             emoji: '👁️' },
-  { key: 'forehead',  label: 'Testa',             emoji: '🧠' },
-  { key: 'mouth',     label: 'Boca',              emoji: '😄' },
-  { key: 'cheek',     label: 'Bochechas',         emoji: '🌸' },
-  { key: 'wake',      label: 'Acordar',           emoji: '☀️' },
-  { key: 'idle_warn', label: 'Aviso de pausa',    emoji: '💤' },
+  { key: 'boop', emoji: '👃' },
+  { key: 'eye', emoji: '👁️' },
+  { key: 'forehead', emoji: '🧠' },
+  { key: 'mouth', emoji: '😄' },
+  { key: 'cheek', emoji: '🌸' },
+  { key: 'wake', emoji: '☀️' },
+  { key: 'idle_warn', emoji: '💤' },
 ]
 
 type EditState = { id: number; text: string } | null
 type AddState = { trigger: string; text: string; status: 'idle' | 'loading' | 'ok' | 'err' }
 
 export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
+  const copy = useCopy()
+  const language = useLanguage((state) => state.language)
   const [phrases, setPhrases] = useState<Record<string, Phrase[]>>({})
   const [unavailable, setUnavailable] = useState(false)
   const [audioUnavailable, setAudioUnavailable] = useState(false)
@@ -92,7 +95,7 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
     }
     await refresh()
     setAdding(null)
-    if (result.audio_generated) void preview(result.id)
+    if (language === 'pt-PT' && result.audio_generated) void preview(result.id)
   }
 
   const startEdit = (phrase: Phrase) => {
@@ -107,7 +110,7 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
     if (!result) { setEditStatus('err'); return }
     await refresh()
     setEditStatus('ok')
-    if (result.audio_generated) void preview(editing.id)
+    if (language === 'pt-PT' && result.audio_generated) void preview(editing.id)
     setTimeout(() => { setEditing(null); setEditStatus('idle') }, 1200)
   }
 
@@ -125,19 +128,19 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
           onClick={onBack}
           className="text-white/40 text-sm hover:text-white/70"
         >
-          ← Voltar
+          ← {copy.back}
         </button>
-        <h1 className="text-xl font-bold">Frases das Zonas</h1>
+        <h1 className="text-xl font-bold">{copy.phraseTitle}</h1>
       </div>
 
       <p className="text-white/40 text-xs">
-        O áudio personalizado é gerado no dispositivo com o Piper e pode ser ouvido neste painel. O quiosque usa as frases de origem.
+        {copy.phraseHelp}
       </p>
 
-      {unavailable && <p role="status">Frases indisponíveis. Volta a abrir o painel.</p>}
-      {audioUnavailable && <p role="status">Áudio indisponível. Confirma a sessão e a configuração do Piper.</p>}
+      {unavailable && <p role="status">{copy.phrasesUnavailable}</p>}
+      {audioUnavailable && <p role="status">{copy.audioUnavailable}</p>}
       <div className="flex flex-col gap-2">
-        {TRIGGERS.map(({ key, label, emoji }) => {
+        {TRIGGERS.map(({ key, emoji }) => {
           const list = phrases[key] ?? []
           const isOpen = open === key
 
@@ -150,8 +153,8 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
               >
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">{emoji}</span>
-                  <span className="font-semibold">{label}</span>
-                  <span className="text-white/30 text-sm">{list.length} frase{list.length !== 1 ? 's' : ''}</span>
+                  <span className="font-semibold">{copy.zones[key]}</span>
+                  <span className="text-white/30 text-sm">{list.length} {list.length === 1 ? copy.phraseSingular : copy.phrasePlural}</span>
                 </div>
                 <span className="text-white/30 text-lg">{isOpen ? '▲' : '▼'}</span>
               </button>
@@ -185,16 +188,16 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
                                   'bg-amber-500 text-black hover:bg-amber-400',
                                 ].join(' ')}
                               >
-                                {editStatus === 'loading' ? 'A gerar áudio...' :
-                                 editStatus === 'ok'      ? '✓ Guardado' :
-                                 editStatus === 'err'     ? 'Erro' :
-                                 'Guardar e gerar áudio'}
+                                {editStatus === 'loading' ? copy.generating :
+                                 editStatus === 'ok'      ? copy.saved :
+                                 editStatus === 'err'     ? copy.error :
+                                 copy.saveAudio}
                               </button>
                               <button
                                 onClick={() => { setEditing(null); setEditStatus('idle') }}
                                 className="px-3 py-1.5 rounded-lg text-xs text-white/40 hover:text-white/70"
                               >
-                                Cancelar
+                                {copy.cancel}
                               </button>
                             </div>
                           </div>
@@ -203,14 +206,14 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
                             <span className="flex-1 text-sm text-white/80">{phrase.text}</span>
                             <button
                               onClick={() => void preview(phrase.id)}
-                              title="Ouvir"
+                              title={copy.listen}
                               className="text-white/30 hover:text-amber-400 text-base px-1"
                             >
                               ▶
                             </button>
                             <button
                               onClick={() => startEdit(phrase)}
-                              title="Editar"
+                              title={copy.edit}
                               className="text-white/30 hover:text-white text-sm px-1"
                             >
                               ✏️
@@ -218,7 +221,7 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
                             <button
                               onClick={() => handleDelete(phrase.id)}
                               disabled={deleting === phrase.id}
-                              title="Apagar"
+                              title={copy.delete}
                               className="text-white/30 hover:text-red-400 text-sm px-1 disabled:opacity-30"
                             >
                               🗑️
@@ -234,7 +237,7 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
                     <div className="flex flex-col gap-2 mt-1">
                       <input
                         type="text"
-                        placeholder="Escreve a nova frase..."
+                        placeholder={copy.newPhrase}
                         value={adding.text}
                         onChange={(e) => setAdding(a => a && { ...a, text: e.target.value, status: 'idle' })}
                         onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
@@ -253,16 +256,16 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
                             adding.text.trim() ? 'bg-amber-500 text-black hover:bg-amber-400' : 'bg-white/10 text-white/30',
                           ].join(' ')}
                         >
-                          {adding.status === 'loading' ? 'A gerar áudio...' :
-                           adding.status === 'ok'      ? '✓ Adicionado!' :
-                           adding.status === 'err'     ? 'Erro — tentar novamente' :
-                           '✨ Gerar frase'}
+                          {adding.status === 'loading' ? copy.generating :
+                           adding.status === 'ok'      ? copy.added :
+                           adding.status === 'err'     ? copy.retry :
+                           copy.generatePhrase}
                         </button>
                         <button
                           onClick={() => setAdding(null)}
                           className="px-3 py-1.5 rounded-lg text-xs text-white/40 hover:text-white/70"
                         >
-                          Cancelar
+                          {copy.cancel}
                         </button>
                       </div>
                     </div>
@@ -271,7 +274,7 @@ export default function PhrasesEditor({ onBack }: { onBack: () => void }) {
                       onClick={() => startAdd(key)}
                       className="mt-1 w-full text-center text-xs text-white/30 hover:text-amber-400 py-2 border border-dashed border-white/10 rounded-xl hover:border-amber-400/40 transition-colors"
                     >
-                      + Adicionar frase
+                      + {copy.addPhrase}
                     </button>
                   )}
                 </div>

@@ -7,7 +7,7 @@ Kid OS PIB runs on a device that the operator controls. The app does not ask for
 | Activity identifiers, duration, completion, session time and suggestion identifiers | Local summaries in `backend/kidos.db`. Upgraded databases may retain the text of past suggestions. | History has no automatic expiry. Each log accepts up to 10,000 records. Use **Apagar histórico de utilização** in the parent panel to delete all usage records. |
 | Parent PIN and recent attempt times | SQLite stores a salted hash and the timestamps needed to throttle PIN attempts. The active token is held in memory. | PIN recovery clears the attempt window and revokes the active session. A database reset removes the saved settings. |
 | Custom phrases and generated clips | SQLite stores text. Optional WAVs are under `backend/private_audio/` and require a parent session in the app. | Delete a phrase in the parent panel. Follow the reset steps to remove both stores. |
-| Volume and playback speed | Browser local storage on the kiosk origin | Clear site data in the kiosk browser. |
+| Volume, playback speed and interface language | Browser local storage on the kiosk origin | Clear site data in the kiosk browser. |
 
 The parent session lasts up to ten minutes and closes when the panel is locked or the PIN changes. Generic kiosk clips are readable by local browser clients. A process or person with access to the device account or filesystem can still read the database and recordings. They are stored unencrypted. Speakers can be overheard. Backups and old browser caches can retain content after an in-app deletion.
 
